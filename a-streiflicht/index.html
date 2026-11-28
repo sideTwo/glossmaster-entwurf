@@ -13,6 +13,7 @@
 -->
 <link rel="preload" href="../assets/schrift/archivo-latin-wdth-wght.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="stil.css" />
+<link rel="stylesheet" href="studio.css" />
 <style>
   /* ---------- Hero ---------- */
   .hero {
@@ -254,6 +255,37 @@
     <div class="huelle vn-unter"><span>Dunkelblauer Lack unter Speziallicht, Studio Aalen.</span><span>Kratzer und Hologramme sieht man erst im schrägen Licht.</span></div>
   </section>
 
+  <section class="abschnitt studio-tour" id="studio-interaktiv" aria-labelledby="t-studio-tour">
+    <div class="huelle">
+      <div class="studio-tour-kopf">
+        <p class="eyebrow">GlossMaster Studio · Aalen</p>
+        <h2 id="t-studio-tour">Aufbereitung <em>aus der Nähe.</em></h2>
+      </div>
+      <div class="studio-tour-raster">
+        <figure class="studio-tour-bild">
+          <img src="../assets/bilder/studio-porsche-4x3.webp" alt="KI-Visualisierung von Marcello und dem blauen Porsche in seinem Studio" width="960" height="720" loading="lazy" />
+          <span class="ki-marke">KI-Bild</span>
+          <a class="studio-punkt studio-punkt-lack" href="../assets/video/kopf-ki-4x5.mp4" data-studio-film="lack" aria-label="Polierfilm abspielen"><span aria-hidden="true">+</span></a>
+          <a class="studio-punkt studio-punkt-licht" href="../assets/video/studio-scheinwerfer-4x3.mp4" data-studio-film="licht" aria-label="Scheinwerferfilm abspielen"><span aria-hidden="true">+</span></a>
+        </figure>
+        <div class="studio-tour-auswahl" aria-label="Studiofilme">
+          <p>Wähle einen Punkt am Porsche oder öffne einen der Filme.</p>
+          <a href="../assets/video/kopf-ki-4x5.mp4" data-studio-film="lack"><strong>Polieren</strong><span>Maschinenpolitur am blauen Porsche</span></a>
+          <a href="../assets/video/studio-scheinwerfer-4x3.mp4" data-studio-film="licht"><strong>Scheinwerfer</strong><span>Trübes Glas, Nassschliff und klares Finish</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="studio-film" id="studio-film" aria-labelledby="studio-film-titel">
+    <div class="studio-film-kopf">
+      <h3 id="studio-film-titel">Studiofilm</h3>
+      <form method="dialog"><button type="submit" aria-label="Film schließen">×</button></form>
+    </div>
+    <div class="studio-film-bild"><video controls muted playsinline preload="none" aria-label="KI-Video aus dem GlossMaster Studio"></video></div>
+    <p class="studio-film-fuss"><span>KI-Video</span><span data-studio-film-caption></span></p>
+  </dialog>
+
   <!-- ================= Leistungen ================= -->
   <section class="abschnitt" aria-labelledby="t-auf">
     <div class="huelle">
@@ -406,5 +438,6 @@
   <a class="knopf rand" href="https://wa.me/4915259304495">WhatsApp</a>
 </div>
 <script src="video.js" defer></script>
+<script src="studio.js" defer></script>
 </body>
 </html>

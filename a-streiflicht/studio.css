@@ -1,0 +1,43 @@
+.studio-tour { scroll-margin-top: calc(var(--kopf) + 16px); }
+.studio-tour-kopf { margin-bottom: clamp(22px, 4vw, 44px); }
+.studio-tour-raster {
+  display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: center; gap: clamp(20px, 5vw, 68px);
+}
+.studio-tour-bild { position: relative; margin: 0; border-radius: 18px; overflow: hidden; background: var(--grund); }
+.studio-tour-bild img { display: block; width: 100%; height: auto; }
+.studio-punkt {
+  position: absolute; display: grid; place-items: center; transform: translate(-50%, -50%);
+  width: 46px; height: 46px; border: 2px solid #ecd4f8; border-radius: 50%;
+  background: #21132c; color: var(--text); text-decoration: none;
+  font: 600 25px/1 system-ui; box-shadow: 0 0 0 5px rgba(178, 88, 212, .3);
+}
+.studio-punkt:is(:hover, :focus-visible) { background: var(--violett); }
+.studio-punkt-lack { left: 55%; top: 65%; }
+.studio-punkt-licht { left: 38%; top: 68%; }
+.studio-tour-auswahl p { color: var(--gedimmt); margin: 0 0 16px; }
+.studio-tour-auswahl a {
+  display: grid; gap: 4px; padding: 16px 18px; border: 1px solid var(--linie);
+  border-radius: 12px; background: var(--flaeche); text-decoration: none; color: var(--text);
+}
+.studio-tour-auswahl a + a { margin-top: 10px; }
+.studio-tour-auswahl a:is(:hover, :focus-visible) { border-color: var(--violett-hell); }
+.studio-tour-auswahl a span { color: var(--gedimmt); font-size: .9em; }
+.studio-film {
+  position: fixed; inset: 0; margin: auto; padding: 0; width: min(92vw, 820px);
+  max-height: 94dvh; border: 1px solid var(--linie); border-radius: 16px;
+  background: var(--grund); color: var(--text);
+}
+.studio-film::backdrop { background: rgba(8, 8, 12, .85); }
+.studio-film-kopf, .studio-film-fuss { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.studio-film-kopf button {
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linie);
+  background: var(--flaeche); color: var(--text); font-size: 24px; cursor: pointer;
+}
+.studio-film-bild { background: #111116; }
+.studio-film video { display: block; width: 100%; max-height: 68dvh; object-fit: contain; }
+.studio-film-fuss { font-size: 14px; color: var(--gedimmt); }
+.studio-film-fuss span:first-child { white-space: nowrap; }
+@media (max-width: 760px) {
+  .studio-tour-raster { grid-template-columns: minmax(0, 1fr); }
+}
