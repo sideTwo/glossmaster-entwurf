@@ -12,7 +12,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || sparen) return;
 
   const maus = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const karteVon = v => v.closest('.kurs');
+  const karteVon = v => v.closest('.kurs, .kurs-karte');
   const spiel = v => {
     if (v.dataset.fehlt) return;
     if (!v.getAttribute('src')) {

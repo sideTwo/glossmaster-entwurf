@@ -42,12 +42,14 @@
     const kurse = document.querySelector('[data-kurse]');
     if (kurse) kurse.innerHTML = P.filter(p => p.art === 'kurs').map(p => `
       <div class="kurs-karte">
-        <div class="kurs-foto"><img src="${W}${p.bild}" alt="" loading="lazy" /></div>
+        <div class="kurs-foto${p.video ? '' : ' icon'}"><img src="${W}${p.bild}" alt="" loading="lazy" />${p.video ? `<video class="ki-clip" data-loop="karte" data-src="${W}${p.video}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ''}${p.ki ? `<span class="ki-marke">${esc(p.ki)}</span>` : ''}</div>
         <div class="kurs-text">
           ${p.dauer ? `<span class="stufe">${esc(p.dauer)}</span>` : ''}
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.kurz)}</p>
-          <div class="produkt-fuss"><span class="preis">${euro(p.preis)}</span><button class="knopf voll klein" type="button" data-dazu="${p.id}">In den Warenkorb</button></div>
+          <div class="produkt-fuss"><span class="preis">${euro(p.preis)}<small>inkl. MwSt.</small></span><button class="knopf voll klein" type="button" data-dazu="${p.id}">In den Warenkorb</button></div>
+          <!-- Platzhalter: In WooCommerce zeigt hier das PayPal-Plugin seinen Raten-Hinweis (Pay-Later-Messaging) mit den echten Konditionen. -->
+          <p class="paypal-raten">Auch in Raten mit PayPal bezahlbar</p>
         </div>
       </div>`).join('');
   }
@@ -68,6 +70,8 @@
         <span class="stufe">${esc(p.stufe)}</span>
         <h1>${esc(p.name)}</h1>
         <p class="preis-gross"><span data-preis>${euro(p.varianten[0].preis)}</span> <small>inkl. MwSt., zzgl. Versand</small></p>
+        <!-- Platzhalter für den PayPal-Raten-Hinweis des WooCommerce-Plugins (Pay-Later-Messaging, echte Konditionen von PayPal) -->
+        <p class="paypal-raten">Mit PayPal auch später bezahlbar</p>
         <p class="lead">${esc(p.kurz)}</p>
         <fieldset class="varianten"><legend>Ausführung</legend>
           ${p.varianten.map((v, i) => `<label><input type="radio" name="variante" value="${v.id}" ${i === 0 ? 'checked' : ''} /><span>${esc(v.name)}<small>${euro(v.preis)}</small></span></label>`).join('')}

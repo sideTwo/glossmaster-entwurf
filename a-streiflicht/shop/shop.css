@@ -43,14 +43,18 @@
 .kurse-kopf h2 { margin-bottom: 0; }
 .kurs-karten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .kurs-karte { display: flex; flex-direction: column; background: var(--grund); border: 1px solid var(--linie); border-radius: 18px; overflow: hidden; }
-.kurs-foto { aspect-ratio: 16 / 9; overflow: hidden; }
-.kurs-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.kurs-karte:hover .kurs-foto img { transform: scale(1.04); }
+.kurs-foto { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.kurs-foto img, .kurs-foto video { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease, opacity .8s ease; }
+.kurs-karte:hover .kurs-foto :is(img, video) { transform: scale(1.04); }
 .kurs-text { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .kurs-text h3 { font-size: clamp(19px, 1.35vw, 23px); font-weight: 760; }
 .kurs-text p { color: var(--gedimmt); font-size: 15px; line-height: 1.45; }
-.kurs-text .produkt-fuss { padding-top: 14px; }
+.kurs-text .produkt-fuss { padding-top: 14px; margin-top: auto; }
 .kurs-text .preis { font-size: 20px; }
+.kurs-text .preis small { display: block; font-size: 12px; font-weight: 500; color: var(--gedimmt); }
+/* Platzhalter für den PayPal-Raten-Hinweis (im echten Shop vom PayPal-Plugin) */
+.paypal-raten { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px !important; color: var(--gedimmt); }
+.paypal-raten::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--violett); }
 
 /* Hinweis auf die Academy statt Kursliste */
 .academy-band { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: stretch; min-height: 320px;
