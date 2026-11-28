@@ -38,3 +38,6 @@
 .studio-film video { display: block; width: 100%; max-height: 68dvh; object-fit: contain; }
 .studio-film-fuss { font-size: 14px; color: var(--gedimmt); }
 .studio-film-fuss span:first-child { white-space: nowrap; }
+.hero-punkte { transition: opacity .18s ease-out; }
+#studio-interaktiv[data-fahrt] .hero-punkte { opacity: 0; }
+#studio-interaktiv[data-fahrt] .studio-punkt { pointer-events: none; }
