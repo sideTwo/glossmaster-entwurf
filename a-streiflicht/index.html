@@ -13,7 +13,7 @@
 -->
 <link rel="preload" href="../assets/schrift/archivo-latin-wdth-wght.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="stil.css" />
-<link rel="stylesheet" href="studio.css" />
+<link rel="stylesheet" href="studio.css?v=2" />
 <style>
   /* ---------- Hero ---------- */
   .hero {
@@ -21,8 +21,8 @@
     min-height: min(calc(100vh - var(--kopf)), 980px); min-height: min(calc(100svh - var(--kopf)), 980px);
     display: flex; flex-direction: column; justify-content: flex-end;
   }
-  .hero-foto { position: absolute; top: 0; right: 0; bottom: 0; width: 54vw; }
-  .hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+  .hero-foto { position: absolute; top: 50%; right: 0; width: 57vw; aspect-ratio: 4 / 3; transform: translateY(-50%); overflow: hidden; }
+  .hero-foto img { position: absolute; inset: 0 0 0 auto; width: 133.3333%; max-width: none; height: 100%; }
   .hero-foto::after {
     content: ""; position: absolute; inset: 0;
     background:
@@ -36,7 +36,7 @@
     animation: streif 8s cubic-bezier(.6,0,.3,1) infinite;
   }
   .hero-inhalt { position: relative; z-index: 1; width: 100%; padding-top: clamp(48px, 7vh, 96px); padding-bottom: clamp(36px, 6vh, 72px); }
-  .hero-text { max-width: min(58vw, 980px); }
+  .hero-text { max-width: min(50vw, 980px); }
   .hero h1 { font-size: clamp(40px, 4.6vw, 92px); font-stretch: 112%; font-weight: 800; margin: 22px 0 26px; hyphens: manual; text-wrap: balance; text-shadow: 0 2px 30px rgba(14,15,20,.55); }
   .hero .lead { margin-bottom: 34px; }
   .hero .knoepfe .pfeil { margin-left: 10px; }
@@ -141,11 +141,9 @@
   }
   @media (max-width: 860px) {
     .hero { min-height: 0; display: block; }
-    .hero-foto { position: relative; width: 100%; height: 56vh; min-height: 340px; max-height: 540px; overflow: hidden; }
-    /* Handy: Wabendecke wegschneiden, Marcello + Porsche größer und heller */
-    .hero-foto img, .hero-foto video { transform: scale(1.28); transform-origin: 90% 80%; filter: brightness(1.18) saturate(1.05); }
+    .hero-foto { position: relative; top: auto; width: 100%; transform: none; }
     .hero-foto::after { background: linear-gradient(0deg, var(--grund) 0%, rgba(14,15,20,.35) 22%, rgba(14,15,20,0) 42%); }
-    .hero-inhalt { margin-top: -84px; padding-top: 0; }
+    .hero-inhalt { padding-top: 12px; }
     .hero-text { max-width: none; }
     .fakten { grid-template-columns: 1fr 1fr; gap: 18px 20px; margin-top: 32px; }
     .leist-kopf, .aca, .stimmen { grid-template-columns: minmax(0, 1fr); }
@@ -199,13 +197,17 @@
 <main>
 
   <!-- ================= Hero ================= -->
-  <section class="hero">
+  <section class="hero" id="studio-interaktiv">
     <figure class="hero-foto">
-      <!-- KI-Startbild (ChatGPT, aus den Termin-Fotos); der Kling-Hero blendet darüber ein, sobald assets/video/hero-ki-16x9.mp4 da ist. -->
-      <img src="../assets/bilder/hero-ki-16x9.webp" alt="Marcello Marino im GlossMaster-Pullover neben seinem blauen Porsche 996 unter dem Wabenlicht im Studio Aalen (mit KI erstellt)" style="object-position: 88% 50%" />
-      <video class="ki-clip" data-loop="kopf" data-src="../assets/video/hero-ki-16x9.mp4" muted loop playsinline preload="none" aria-hidden="true" style="object-position: 88% 50%"></video>
-      <span class="ki-marke nur-ohne-video" style="z-index:3;top:16px;right:16px">KI-Bild</span>
-      <span class="ki-marke nur-bei-video" style="z-index:3;top:16px;right:16px">KI-Video</span>
+      <img src="../assets/bilder/hero-ki-16x9.webp" alt="Marcello Marino im GlossMaster-Pullover neben seinem blauen Porsche 996 unter dem Wabenlicht im Studio Aalen (mit KI erstellt)" width="3200" height="1800" />
+      <span class="ki-marke">KI-Bild</span>
+      <div class="hero-punkte" role="group" aria-label="Aufbereitung am Porsche entdecken">
+        <a class="studio-punkt studio-punkt-felge" href="../assets/video/studio-felge-4x3.mp4" data-studio-film="felge" aria-label="Felgenpflege abspielen"><span aria-hidden="true">+</span><span class="studio-punkt-label" aria-hidden="true">Felgenpflege</span></a>
+        <a class="studio-punkt studio-punkt-licht" href="../assets/video/studio-scheinwerfer-4x3.mp4" data-studio-film="licht" aria-label="Scheinwerfer abspielen"><span aria-hidden="true">+</span><span class="studio-punkt-label" aria-hidden="true">Scheinwerfer</span></a>
+        <a class="studio-punkt studio-punkt-lack" href="../assets/video/kopf-ki-4x5.mp4" data-studio-film="lack" aria-label="Heckpolitur abspielen"><span aria-hidden="true">+</span><span class="studio-punkt-label" aria-hidden="true">Heckpolitur</span></a>
+        <a class="studio-punkt studio-punkt-leder" href="../assets/video/leder-4x3.mp4" data-studio-film="leder" aria-label="Lederaufbereitung abspielen"><span aria-hidden="true">+</span><span class="studio-punkt-label" aria-hidden="true">Lederaufbereitung</span></a>
+        <a class="studio-punkt studio-punkt-innen" href="../assets/video/studio-innen-4x3.mp4" data-studio-film="innen" aria-label="Innenaufbereitung abspielen"><span aria-hidden="true">+</span><span class="studio-punkt-label" aria-hidden="true">Innenaufbereitung</span></a>
+      </div>
     </figure>
     <div class="huelle hero-inhalt">
       <div class="hero-text">
@@ -255,35 +257,13 @@
     <div class="huelle vn-unter"><span>Dunkelblauer Lack unter Speziallicht, Studio Aalen.</span><span>Kratzer und Hologramme sieht man erst im schrägen Licht.</span></div>
   </section>
 
-  <section class="abschnitt studio-tour" id="studio-interaktiv" aria-labelledby="t-studio-tour">
-    <div class="huelle">
-      <div class="studio-tour-kopf">
-        <p class="eyebrow">GlossMaster Studio · Aalen</p>
-        <h2 id="t-studio-tour">Aufbereitung <em>aus der Nähe.</em></h2>
-      </div>
-      <div class="studio-tour-raster">
-        <figure class="studio-tour-bild">
-          <img src="../assets/bilder/studio-porsche-4x3.webp" alt="KI-Visualisierung von Marcello und dem blauen Porsche in seinem Studio" width="960" height="720" loading="lazy" />
-          <span class="ki-marke">KI-Bild</span>
-          <a class="studio-punkt studio-punkt-lack" href="../assets/video/kopf-ki-4x5.mp4" data-studio-film="lack" aria-label="Polierfilm abspielen"><span aria-hidden="true">+</span></a>
-          <a class="studio-punkt studio-punkt-licht" href="../assets/video/studio-scheinwerfer-4x3.mp4" data-studio-film="licht" aria-label="Scheinwerferfilm abspielen"><span aria-hidden="true">+</span></a>
-        </figure>
-        <div class="studio-tour-auswahl" aria-label="Studiofilme">
-          <p>Wähle einen Punkt am Porsche oder öffne einen der Filme.</p>
-          <a href="../assets/video/kopf-ki-4x5.mp4" data-studio-film="lack"><strong>Polieren</strong><span>Maschinenpolitur am blauen Porsche</span></a>
-          <a href="../assets/video/studio-scheinwerfer-4x3.mp4" data-studio-film="licht"><strong>Scheinwerfer</strong><span>Trübes Glas, Nassschliff und klares Finish</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <dialog class="studio-film" id="studio-film" aria-labelledby="studio-film-titel">
     <div class="studio-film-kopf">
       <h3 id="studio-film-titel">Studiofilm</h3>
       <form method="dialog"><button type="submit" aria-label="Film schließen">×</button></form>
     </div>
-    <div class="studio-film-bild"><video controls muted playsinline preload="none" aria-label="KI-Video aus dem GlossMaster Studio"></video></div>
-    <p class="studio-film-fuss"><span>KI-Video</span><span data-studio-film-caption></span></p>
+    <div class="studio-film-bild"><video controls muted playsinline preload="none" aria-label="Film aus dem GlossMaster Studio"></video></div>
+    <p class="studio-film-fuss"><span data-studio-film-label>KI-Video</span><span data-studio-film-caption></span></p>
   </dialog>
 
   <!-- ================= Leistungen ================= -->
@@ -438,6 +418,6 @@
   <a class="knopf rand" href="https://wa.me/4915259304495">WhatsApp</a>
 </div>
 <script src="video.js" defer></script>
-<script src="studio.js" defer></script>
+<script src="studio.js?v=2" defer></script>
 </body>
 </html>

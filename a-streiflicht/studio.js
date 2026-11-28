@@ -5,17 +5,13 @@
   const video = dialog.querySelector('video');
   const title = dialog.querySelector('#studio-film-titel');
   const caption = dialog.querySelector('[data-studio-film-caption]');
+  const label = dialog.querySelector('[data-studio-film-label]');
   const films = {
-    lack: {
-      title: 'Polieren',
-      caption: 'Maschinenpolitur am Porsche im Studio.',
-      poster: '../assets/video/kopf-ki-4x5.jpg'
-    },
-    licht: {
-      title: 'Scheinwerfer',
-      caption: 'Visualisierung von Trübung, Nassschliff und klarem Finish.',
-      poster: '../assets/bilder/studio-scheinwerfer-poster.webp'
-    }
+    felge: ['Felgenpflege', 'Felge und Speichen im Detail.', '../assets/bilder/studio-felge-poster.webp', true],
+    licht: ['Scheinwerfer', 'Trübes Glas, Nassschliff und klares Finish.', '../assets/bilder/studio-scheinwerfer-poster.webp', true],
+    lack: ['Heckpolitur', 'Marcello führt die Poliermaschine am Heck.', '../assets/video/kopf-ki-4x5.jpg', true],
+    leder: ['Lederaufbereitung', 'Reparatur einer Sitzwange mit Lederfüller.', '../assets/video/leder-4x3.jpg', false],
+    innen: ['Innenaufbereitung', 'Reinigung am Einstieg und im Fußraum des Porsche.', '../assets/bilder/aufbereitung-innen-4x3.jpg', true]
   };
 
   studio.addEventListener('click', event => {
@@ -25,9 +21,11 @@
     const film = films[link.dataset.studioFilm];
     if (!film) return;
     event.preventDefault();
-    title.textContent = film.title;
-    caption.textContent = film.caption;
-    video.poster = film.poster;
+    const [heading, description, poster, generated] = film;
+    title.textContent = heading;
+    caption.textContent = description;
+    label.textContent = generated ? 'KI-Video' : 'Studioaufnahme';
+    video.poster = poster;
     video.src = link.href;
     dialog.showModal();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
