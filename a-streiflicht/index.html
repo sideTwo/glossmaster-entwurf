@@ -13,7 +13,7 @@
 -->
 <link rel="preload" href="../assets/schrift/archivo-latin-wdth-wght.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="stil.css" />
-<link rel="stylesheet" href="studio.css?v=3" />
+<link rel="stylesheet" href="studio.css?v=4" />
 <style>
   /* ---------- Hero ---------- */
   .hero {
@@ -21,12 +21,12 @@
     min-height: min(calc(100vh - var(--kopf)), 980px); min-height: min(calc(100svh - var(--kopf)), 980px);
     display: flex; flex-direction: column; justify-content: flex-end;
   }
-  .hero-foto { position: absolute; top: 50%; right: 0; width: 57vw; aspect-ratio: 4 / 3; transform: translateY(-50%); overflow: hidden; }
-  .hero-foto img { position: absolute; inset: 0 0 0 auto; width: 133.3333%; max-width: none; height: 100%; }
+  .hero-foto { position: absolute; inset: 0; overflow: hidden; }
+  .hero-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 88% 57%; }
   .hero-foto::after {
     content: ""; position: absolute; inset: 0;
     background:
-      linear-gradient(90deg, var(--grund) 0%, rgba(14,15,20,.82) 18%, rgba(14,15,20,.15) 52%, rgba(14,15,20,0) 75%),
+      linear-gradient(90deg, #0e0f14f5 0%, #0e0f14a8 32%, transparent 68%),
       linear-gradient(0deg, var(--grund) 0%, rgba(14,15,20,0) 30%);
   }
   .hero::after {
@@ -141,7 +141,7 @@
   }
   @media (max-width: 860px) {
     .hero { min-height: 0; display: block; }
-    .hero-foto { position: relative; top: auto; width: 100%; transform: none; }
+    .hero-foto { position: relative; inset: auto; width: 100%; aspect-ratio: 4 / 3; }
     .hero-foto::after { background: linear-gradient(0deg, var(--grund) 0%, rgba(14,15,20,.35) 22%, rgba(14,15,20,0) 42%); }
     .hero-inhalt { padding-top: 12px; }
     .hero-text { max-width: none; }
@@ -202,8 +202,8 @@
       <img src="../assets/bilder/hero-ki-16x9.webp" alt="Marcello Marino im GlossMaster-Pullover neben seinem blauen Porsche 996 unter dem Wabenlicht im Studio Aalen (mit KI erstellt)" width="3200" height="1800" />
       <span class="ki-marke">KI-Bild</span>
       <div class="hero-punkte" role="group" aria-label="Aufbereitung am Porsche entdecken">
-        <a class="studio-punkt studio-punkt-felge" href="../assets/video/studio-felge-4x3.mp4" data-studio-film="felge" aria-label="Felgenpflege abspielen"><span aria-hidden="true">+</span><span class="studio-punkt-label" aria-hidden="true">Felgenpflege</span></a>
-        <a class="studio-punkt studio-punkt-licht" href="../assets/video/studio-scheinwerfer-4x3.mp4" data-studio-film="licht" aria-label="Scheinwerfer abspielen"><span aria-hidden="true">+</span><span class="studio-punkt-label" aria-hidden="true">Scheinwerfer</span></a>
+        <a class="studio-punkt studio-punkt-felge" href="../assets/video/studio-felge-gesamt.mp4" data-studio-film="felge" aria-label="Felgenpflege abspielen"><span aria-hidden="true">+</span><span class="studio-punkt-label" aria-hidden="true">Felgenpflege</span></a>
+        <a class="studio-punkt studio-punkt-licht" href="../assets/video/studio-scheinwerfer-nassschliff.mp4" data-studio-film="licht" aria-label="Scheinwerfer abspielen"><span aria-hidden="true">+</span><span class="studio-punkt-label" aria-hidden="true">Scheinwerfer</span></a>
         <a class="studio-punkt studio-punkt-lack" href="../assets/video/studio-heck-fahrt.mp4" data-studio-film="lack" aria-label="Heckpolitur abspielen"><span aria-hidden="true">+</span><span class="studio-punkt-label" aria-hidden="true">Heckpolitur</span></a>
         <a class="studio-punkt studio-punkt-leder" href="../assets/video/studio-leder-fahrt.mp4" data-studio-film="leder" aria-label="Lederaufbereitung abspielen"><span aria-hidden="true">+</span><span class="studio-punkt-label" aria-hidden="true">Lederaufbereitung</span></a>
         <a class="studio-punkt studio-punkt-innen" href="../assets/video/studio-innen-fahrt.mp4" data-studio-film="innen" aria-label="Innenaufbereitung abspielen"><span aria-hidden="true">+</span><span class="studio-punkt-label" aria-hidden="true">Innenaufbereitung</span></a>
@@ -226,6 +226,16 @@
         <span><b>ab 59 €</b>Endpreis nach Besichtigung</span>
         <span><b>GM-Siegel</b>Qualitätsbetrieb</span>
       </div>
+    </div>
+    <div class="hero-kino" id="studio-film" role="region" aria-labelledby="studio-film-titel" hidden>
+      <video muted playsinline preload="none" aria-label="Film aus dem GlossMaster Studio"></video>
+      <div class="hero-kino-leiste">
+        <button type="button" data-kino-zurueck>← Zum Porsche</button>
+        <h2 id="studio-film-titel"></h2>
+        <button type="button" data-kino-pause aria-label="Film pausieren">Pause</button>
+      </div>
+      <span class="ki-marke" data-studio-film-label></span>
+      <p class="hero-kino-meldung" role="status"></p>
     </div>
   </section>
 
@@ -257,14 +267,7 @@
     <div class="huelle vn-unter"><span>Dunkelblauer Lack unter Speziallicht, Studio Aalen.</span><span>Kratzer und Hologramme sieht man erst im schrägen Licht.</span></div>
   </section>
 
-  <dialog class="studio-film" id="studio-film" aria-labelledby="studio-film-titel">
-    <div class="studio-film-kopf">
-      <h3 id="studio-film-titel">Studiofilm</h3>
-      <form method="dialog"><button type="submit" aria-label="Film schließen">×</button></form>
-    </div>
-    <div class="studio-film-bild"><video controls muted playsinline preload="none" aria-label="Film aus dem GlossMaster Studio"></video></div>
-    <p class="studio-film-fuss"><span data-studio-film-label>KI-Video</span><span data-studio-film-caption></span></p>
-  </dialog>
+
 
   <!-- ================= Leistungen ================= -->
   <section class="abschnitt" aria-labelledby="t-auf">
@@ -418,6 +421,6 @@
   <a class="knopf rand" href="https://wa.me/4915259304495">WhatsApp</a>
 </div>
 <script src="video.js" defer></script>
-<script src="studio.js?v=3" defer></script>
+<script src="studio.js?v=4" defer></script>
 </body>
 </html>

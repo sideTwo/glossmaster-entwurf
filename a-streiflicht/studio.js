@@ -1,85 +1,143 @@
 (() => {
-  const studio = document.querySelector('#studio-interaktiv');
-  const dialog = document.querySelector('#studio-film');
-  if (!studio || !dialog || typeof dialog.showModal !== 'function') return;
-  const scene = studio.querySelector('.hero-foto');
+  const hero = document.querySelector('#studio-interaktiv');
+  if (!hero) return;
+  const scene = hero.querySelector('.hero-foto');
   const photo = scene.querySelector('img');
-  const video = dialog.querySelector('video');
-  const title = dialog.querySelector('#studio-film-titel');
-  const caption = dialog.querySelector('[data-studio-film-caption]');
-  const label = dialog.querySelector('[data-studio-film-label]');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let approach;
-  let opener;
-  const films = {
-    felge: ['Felgenpflege', 'Felge und Speichen im Detail.', '../assets/bilder/studio-felge-poster.webp', true, 2.8],
-    licht: ['Scheinwerfer', 'Trübes Glas, Nassschliff und klares Finish.', '../assets/bilder/studio-scheinwerfer-poster.webp', true, 2.65],
-    lack: ['Heckpolitur', 'Marcello führt die Poliermaschine am Heck.', '../assets/bilder/studio-heck-fahrt.webp', true, 2.25],
-    leder: ['Lederaufbereitung', 'Reparatur einer Sitzwange mit Lederfüller.', '../assets/bilder/studio-leder-fahrt.webp', false, 2.4],
-    innen: ['Innenaufbereitung', 'Reinigung am Einstieg und im Fußraum des Porsche.', '../assets/bilder/studio-innen-fahrt.webp', true, 2.5]
+  const cinema = hero.querySelector('#studio-film');
+  const video = cinema.querySelector('video');
+  const title = cinema.querySelector('#studio-film-titel');
+  const badge = cinema.querySelector('[data-studio-film-label]');
+  const back = cinema.querySelector('[data-kino-zurueck]');
+  const play = cinema.querySelector('[data-kino-pause]');
+  const status = cinema.querySelector('[role="status"]');
+  const heroText = hero.querySelector('.hero-inhalt');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const links = Array.from(scene.querySelectorAll('[data-studio-film]'));
+  const movies = {
+    felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true },
+    licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, zoom: 2.65 },
+    lack: { title: 'Heckpolitur', x: .4225, y: .54, generated: true, zoom: 2.25 },
+    leder: { title: 'Lederaufbereitung', x: .5425, y: .49, generated: false, zoom: 2.4 },
+    innen: { title: 'Innenaufbereitung', x: .655, y: .52, generated: true, zoom: 2.5 }
   };
+  let pending;
+  let active;
+  let movement;
 
-  function cameraMove(link, zoom) {
-    const windowBox = scene.getBoundingClientRect();
-    const photoBox = photo.getBoundingClientRect();
-    const pin = link.getBoundingClientRect();
-    const x = pin.left + pin.width / 2;
-    const y = pin.top + pin.height / 2;
-    const dx = windowBox.left + windowBox.width / 2 - x;
-    const dy = windowBox.top + windowBox.height / 2 - y;
-    const transformOrigin = `${x - photoBox.left}px ${y - photoBox.top}px`;
-    studio.dataset.fahrt = '';
-    return photo.animate([
-      { transformOrigin, transform: 'translate(0, 0) scale(1)' },
-      { transformOrigin, transform: `translate(${dx}px, ${dy}px) scale(${zoom})` }
-    ], { duration: 1250, easing: 'cubic-bezier(.4, 0, .18, 1)', fill: 'forwards' });
-  }
-
-  function releaseCamera() {
-    approach?.cancel();
-    approach = undefined;
-    delete studio.dataset.fahrt;
-  }
-
-  studio.addEventListener('click', async event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
-    const link = event.target.closest('a[data-studio-film]');
-    const film = link && films[link.dataset.studioFilm];
-    if (!film) return;
-    event.preventDefault();
-    if (approach || dialog.open) return;
-    opener = link;
-    const [heading, description, poster, generated, zoom] = film;
-    const animate = !reducedMotion.matches && !navigator.connection?.saveData;
-    title.textContent = heading;
-    caption.textContent = description;
-    label.textContent = generated ? 'KI-Video' : 'Studioaufnahme';
-    video.poster = poster;
-    video.preload = animate ? 'auto' : 'none';
-    video.src = link.href;
-    if (animate && typeof photo.animate === 'function' && photo.complete && photo.naturalWidth) {
-      const flight = cameraMove(link, zoom);
-      approach = flight;
-      try { await flight.finished; }
-      catch { return; }
-      if (approach !== flight) return;
+  function positionPins() {
+    const width = scene.clientWidth;
+    const height = scene.clientHeight;
+    const scale = Math.max(width / 3200, height / 1800);
+    const imageWidth = 3200 * scale;
+    const imageHeight = 1800 * scale;
+    const left = (width - imageWidth) * .88;
+    const top = (height - imageHeight) * .57;
+    for (const link of links) {
+      const point = movies[link.dataset.studioFilm];
+      link.style.left = `${Math.max(24, Math.min(width - 24, left + point.x * imageWidth))}px`;
+      link.style.top = `${Math.max(24, Math.min(height - 24, top + point.y * imageHeight))}px`;
     }
-    dialog.showModal();
-    if (animate) video.play().catch(() => {});
-  });
+  }
+  positionPins();
+  if ('ResizeObserver' in window) new ResizeObserver(positionPins).observe(scene);
+  else window.addEventListener('resize', positionPins);
 
-  function clearFilm() {
+  function updatePlaybackButton() {
+    play.textContent = video.paused || video.ended ? 'Abspielen' : 'Pause';
+    play.setAttribute('aria-label', video.paused || video.ended ? 'Film abspielen' : 'Film pausieren');
+  }
+
+  function restore() {
+    const origin = active || pending;
+    active = pending = undefined;
+    movement?.cancel();
+    movement = undefined;
+    delete hero.dataset.fahrt;
+    cinema.hidden = true;
+    scene.inert = false;
+    heroText.inert = false;
     video.pause();
     video.removeAttribute('src');
-    video.preload = 'none';
     video.load();
-    releaseCamera();
-    opener?.focus({ preventScroll: true });
-    opener = undefined;
+    status.textContent = '';
+    origin?.focus({ preventScroll: true });
   }
 
-  dialog.addEventListener('close', clearFilm);
+  function open(link, movie) {
+    if (pending !== link) return;
+    pending = undefined;
+    active = link;
+    title.textContent = movie.title;
+    badge.textContent = movie.generated ? 'KI-Video' : 'Studioaufnahme';
+    cinema.hidden = false;
+    if (!motion.matches && typeof cinema.animate === 'function') {
+      cinema.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+    }
+    scene.inert = true;
+    heroText.inert = true;
+    back.focus({ preventScroll: true });
+    movement?.cancel();
+    movement = undefined;
+    delete hero.dataset.fahrt;
+    updatePlaybackButton();
+  }
+
+  function photoApproach(link, movie) {
+    if (typeof photo.animate !== 'function' || !photo.complete || !photo.naturalWidth) return Promise.resolve();
+    const box = scene.getBoundingClientRect();
+    const target = link.getBoundingClientRect();
+    const x = target.left + target.width / 2 - box.left;
+    const y = target.top + target.height / 2 - box.top;
+    hero.dataset.fahrt = '';
+    const origin = `${x}px ${y}px`;
+    movement = photo.animate([
+      { transformOrigin: origin, transform: 'translate(0, 0) scale(1)' },
+      { transformOrigin: origin, transform: `translate(${box.width / 2 - x}px, ${box.height / 2 - y}px) scale(${movie.zoom})` }
+    ], { duration: 1200, easing: 'cubic-bezier(.4, 0, .18, 1)', fill: 'forwards' });
+    return movement.finished.catch(() => {});
+  }
+
+  scene.addEventListener('click', async event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+    const link = event.target.closest('a[data-studio-film]');
+    const movie = link && movies[link.dataset.studioFilm];
+    if (!movie) return;
+    event.preventDefault();
+    if (active || pending) return;
+    pending = link;
+    status.textContent = '';
+    const autoplay = !motion.matches && !navigator.connection?.saveData;
+    video.toggleAttribute('data-detail', !movie.continuous);
+    video.toggleAttribute('data-portraet', link.dataset.studioFilm === 'lack');
+    video.poster = movie.poster || photo.currentSrc || photo.src;
+    video.preload = autoplay ? 'auto' : 'none';
+    video.src = link.href;
+    if (!autoplay) {
+      open(link, movie);
+      return;
+    }
+    if (!movie.continuous) await photoApproach(link, movie);
+    if (pending !== link) return;
+    try {
+      await video.play();
+      if (pending === link) open(link, movie);
+    } catch {
+      if (pending !== link) return;
+      open(link, movie);
+      if (video.error) status.textContent = 'Der Film konnte nicht geladen werden.';
+    }
+  });
+
+  back.addEventListener('click', restore);
+  play.addEventListener('click', () => {
+    if (video.paused || video.ended) video.play().catch(() => { status.textContent = 'Der Film konnte nicht gestartet werden.'; });
+    else video.pause();
+  });
+  for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, updatePlaybackButton);
+  video.addEventListener('error', () => {
+    if (active) status.textContent = 'Der Film konnte nicht geladen werden.';
+  });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && approach && !dialog.open) clearFilm();
+    if (event.key === 'Escape' && (active || pending)) restore();
   });
 })();

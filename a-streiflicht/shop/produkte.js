@@ -47,7 +47,7 @@ window.GM_PRODUKTE = [
   { id: 'keramik', dauer: 'ca. 4–6 Std.', name: 'Keramikversiegelung', art: 'kurs', bild: 'assets/video/keramik-4x3.jpg', video: 'assets/video/keramik-4x3.mp4', preis: 419, kurz: 'Vorbereitung, Auftrag und Leveln, Pflege.' },
   { id: 'leder', dauer: 'ca. 4–6 Std.', name: 'Lederreparatur', art: 'kurs', bild: 'assets/video/leder-4x3.jpg', video: 'assets/video/leder-4x3.mp4', preis: 429, kurz: 'Sitze reparieren, Farbe angleichen.' },
   { id: 'innen', dauer: 'ca. 4–6 Std.', name: 'Innenaufbereitung', art: 'kurs', bild: 'assets/video/innen-4x3.jpg', video: 'assets/video/innen-4x3.mp4', preis: 459, kurz: 'Leder und Stoff, Flecken, Kunststoffe.' },
-  { id: 'scheinwerfer', dauer: '1:1-Schulung', name: 'Scheinwerfer-Aufbereitung', art: 'kurs', bild: 'assets/bilder/shop/schulungs-icons/waben/scheinwerfer.svg', preis: 459, kurz: 'Abkleben, mehrstufig schleifen, polieren.' },
-  { id: 'coaching', dauer: 'Coaching per Telefon oder Video', name: 'Business Coaching', art: 'kurs', bild: 'assets/bilder/business-tafel-ki-4x3.jpg', video: 'assets/video/business-ki-4x3.mp4', ki: 'KI-bearbeitet', preis: 999, kurz: 'Persönliches Coaching per Telefon oder Video.' }
+  { id: 'scheinwerfer', dauer: '1:1-Schulung', name: 'Scheinwerfer-Aufbereitung', art: 'kurs', bild: 'assets/bilder/studio-scheinwerfer-poster.webp', video: 'assets/video/studio-scheinwerfer-nassschliff.mp4', ki: 'KI-Video', preis: 459, kurz: 'Abkleben, mehrstufig schleifen, polieren.' },
+  { id: 'coaching', dauer: 'Coaching per Telefon oder Video', name: 'Business Coaching', art: 'kurs', bild: 'assets/bilder/shop/schulungs-icons/waben/coaching.svg', preis: 999, kurz: 'Persönliches Coaching per Telefon oder Video.' }
 ];
 window.GM_VERSAND = 6.20; // DHL, wie im echten Shop; nur für Pads, nicht für Schulungen
