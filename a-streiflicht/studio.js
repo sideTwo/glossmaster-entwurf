@@ -15,7 +15,7 @@
   const links = Array.from(scene.querySelectorAll('[data-studio-film]'));
   const movies = {
     felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true },
-    licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true },
+    licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true, repeatFrom: 88 / 24 },
     lack: { title: 'Heckpolitur', x: .4225, y: .54, generated: true, zoom: 2.25 },
     leder: { title: 'Lederaufbereitung', x: .5425, y: .49, generated: false, zoom: 2.4 },
     innen: { title: 'Innenaufbereitung', x: .655, y: .52, generated: true, zoom: 2.5 }
@@ -157,6 +157,12 @@
   });
   for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, updatePlaybackButton);
   for (const event of ['playing', 'pause', 'seeked', 'ended']) video.addEventListener(event, syncWheelText);
+  video.addEventListener('ended', () => {
+    const movie = active && movies[active.dataset.studioFilm];
+    if (movie?.repeatFrom === undefined || motion.matches) return;
+    video.currentTime = movie.repeatFrom;
+    video.play().catch(updatePlaybackButton);
+  });
   video.addEventListener('error', () => {
     if (active) status.textContent = 'Der Film konnte nicht geladen werden.';
   });
