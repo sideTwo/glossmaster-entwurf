@@ -14,8 +14,8 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const links = Array.from(scene.querySelectorAll('[data-studio-film]'));
   const movies = {
-    felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true },
-    licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true, repeatFrom: 88 / 24 },
+    felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true, textTravel: [.65, 2.5] },
+    licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true, textTravel: [1, 2.5], repeatFrom: 88 / 24 },
     lack: { title: 'Heckpolitur', x: .4225, y: .54, generated: true, zoom: 2.25 },
     leder: { title: 'Lederaufbereitung', x: .5425, y: .49, generated: false, zoom: 2.4 },
     innen: { title: 'Innenaufbereitung', x: .655, y: .52, generated: true, zoom: 2.5 }
@@ -48,15 +48,16 @@
     play.setAttribute('aria-label', video.paused || video.ended ? 'Film abspielen' : 'Film pausieren');
   }
 
-  function syncWheelText() {
+  function syncTravelText() {
     cancelAnimationFrame(textFrame);
-    if (!hero.dataset.textfahrt) return;
-    // This clip begins to turn at 0.65 s and reaches the frontal wheel view at 2.50 s.
-    const progress = Math.max(0, Math.min(1, (video.currentTime - .65) / (2.5 - .65)));
+    const travel = active && movies[active.dataset.studioFilm].textTravel;
+    if (!travel || !hero.dataset.textfahrt) return;
+    const [start, end] = travel;
+    const progress = Math.max(0, Math.min(1, (video.currentTime - start) / (end - start)));
     const eased = progress * progress * (3 - 2 * progress);
     heroText.style.setProperty('--textfahrt', eased);
     hero.dataset.textfahrt = progress < 1 ? 'aktiv' : 'fertig';
-    if (progress < 1 && !video.paused) textFrame = requestAnimationFrame(syncWheelText);
+    if (progress < 1 && !video.paused) textFrame = requestAnimationFrame(syncTravelText);
   }
 
   function restore() {
@@ -87,9 +88,9 @@
     badge.textContent = movie.generated ? 'KI-Video' : 'Studioaufnahme';
     cinema.hidden = false;
     hero.dataset.film = link.dataset.studioFilm;
-    if (hero.dataset.film === 'felge' && !motion.matches && !video.paused) {
+    if (movie.textTravel && !motion.matches && !video.paused) {
       hero.dataset.textfahrt = 'aktiv';
-      syncWheelText();
+      syncTravelText();
     }
     if (!motion.matches && typeof cinema.animate === 'function') {
       cinema.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
@@ -156,7 +157,7 @@
     else video.pause();
   });
   for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, updatePlaybackButton);
-  for (const event of ['playing', 'pause', 'seeked', 'ended']) video.addEventListener(event, syncWheelText);
+  for (const event of ['playing', 'pause', 'seeked', 'ended']) video.addEventListener(event, syncTravelText);
   video.addEventListener('ended', () => {
     const movie = active && movies[active.dataset.studioFilm];
     if (movie?.repeatFrom === undefined || motion.matches) return;
