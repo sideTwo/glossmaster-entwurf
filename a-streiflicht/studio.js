@@ -23,6 +23,7 @@
   let pending;
   let active;
   let movement;
+  let textFrame;
 
   function positionPins() {
     const width = scene.clientWidth;
@@ -47,6 +48,17 @@
     play.setAttribute('aria-label', video.paused || video.ended ? 'Film abspielen' : 'Film pausieren');
   }
 
+  function syncWheelText() {
+    cancelAnimationFrame(textFrame);
+    if (!hero.dataset.textfahrt) return;
+    // This clip begins to turn at 0.65 s and reaches the frontal wheel view at 2.50 s.
+    const progress = Math.max(0, Math.min(1, (video.currentTime - .65) / (2.5 - .65)));
+    const eased = progress * progress * (3 - 2 * progress);
+    heroText.style.setProperty('--textfahrt', eased);
+    hero.dataset.textfahrt = progress < 1 ? 'aktiv' : 'fertig';
+    if (progress < 1 && !video.paused) textFrame = requestAnimationFrame(syncWheelText);
+  }
+
   function restore() {
     const origin = active || pending;
     active = pending = undefined;
@@ -54,6 +66,9 @@
     movement = undefined;
     delete hero.dataset.fahrt;
     delete hero.dataset.film;
+    delete hero.dataset.textfahrt;
+    heroText.style.removeProperty('--textfahrt');
+    cancelAnimationFrame(textFrame);
     cinema.hidden = true;
     scene.inert = false;
     heroText.inert = false;
@@ -72,6 +87,10 @@
     badge.textContent = movie.generated ? 'KI-Video' : 'Studioaufnahme';
     cinema.hidden = false;
     hero.dataset.film = link.dataset.studioFilm;
+    if (hero.dataset.film === 'felge' && !motion.matches && !video.paused) {
+      hero.dataset.textfahrt = 'aktiv';
+      syncWheelText();
+    }
     if (!motion.matches && typeof cinema.animate === 'function') {
       cinema.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
     }
@@ -137,6 +156,7 @@
     else video.pause();
   });
   for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, updatePlaybackButton);
+  for (const event of ['playing', 'pause', 'seeked', 'ended']) video.addEventListener(event, syncWheelText);
   video.addEventListener('error', () => {
     if (active) status.textContent = 'Der Film konnte nicht geladen werden.';
   });
