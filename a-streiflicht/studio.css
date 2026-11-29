@@ -11,6 +11,7 @@
   font: 600 25px/1 system-ui; box-shadow: 0 0 0 4px rgba(178, 88, 212, .28);
 }
 .studio-punkt:is(:hover, :focus-visible) { background: var(--violett); z-index: 1; }
+.studio-punkt-felge { left: 28%; top: 75%; }
 .studio-punkt-licht { left: 42%; top: 67%; }
 .studio-punkt-lack { left: 23%; top: 54%; }
 .studio-punkt-leder { left: 39%; top: 49%; }
