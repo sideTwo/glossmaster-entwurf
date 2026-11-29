@@ -14,7 +14,6 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const links = Array.from(scene.querySelectorAll('[data-studio-film]'));
   const movies = {
-    felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true },
     licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true },
     lack: { title: 'Heckpolitur', x: .4225, y: .54, generated: true, zoom: 2.25 },
     leder: { title: 'Lederaufbereitung', x: .5425, y: .49, generated: false, zoom: 2.4 },
@@ -53,6 +52,7 @@
     movement?.cancel();
     movement = undefined;
     delete hero.dataset.fahrt;
+    delete hero.dataset.film;
     cinema.hidden = true;
     scene.inert = false;
     heroText.inert = false;
@@ -70,6 +70,7 @@
     title.textContent = movie.title;
     badge.textContent = movie.generated ? 'KI-Video' : 'Studioaufnahme';
     cinema.hidden = false;
+    hero.dataset.film = '';
     if (!motion.matches && typeof cinema.animate === 'function') {
       cinema.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
     }
@@ -89,6 +90,7 @@
     const x = target.left + target.width / 2 - box.left;
     const y = target.top + target.height / 2 - box.top;
     hero.dataset.fahrt = '';
+    heroText.inert = true;
     const origin = `${x}px ${y}px`;
     movement = photo.animate([
       { transformOrigin: origin, transform: 'translate(0, 0) scale(1)' },

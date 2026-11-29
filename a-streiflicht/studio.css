@@ -1,6 +1,6 @@
 #studio-interaktiv { scroll-margin-top: var(--kopf); }
 .hero-foto::after { pointer-events: none; }
-.hero-inhalt { pointer-events: none; }
+.hero-inhalt { pointer-events: none; transition: opacity .85s ease-in-out; }
 .hero-inhalt a { pointer-events: auto; }
 .hero-foto .ki-marke { top: 16px; right: 16px; z-index: 2; }
 .hero-punkte { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -11,7 +11,6 @@
   font: 600 25px/1 system-ui; box-shadow: 0 0 0 4px rgba(178, 88, 212, .28);
 }
 .studio-punkt:is(:hover, :focus-visible) { background: var(--violett); z-index: 1; }
-.studio-punkt-felge { left: 28%; top: 75%; }
 .studio-punkt-licht { left: 42%; top: 67%; }
 .studio-punkt-lack { left: 23%; top: 54%; }
 .studio-punkt-leder { left: 39%; top: 49%; }
@@ -59,3 +58,23 @@
 .hero-kino video { object-position: 88% 57%; }
 .hero-kino video[data-detail] { object-position: 50% 50%; }
 .hero-kino video[data-detail][data-portraet] { object-fit: contain; }
+
+#studio-interaktiv[data-film] .hero-inhalt { z-index: 5; }
+#studio-interaktiv:is([data-fahrt], [data-film]) .hero-inhalt { opacity: 0; }
+@media (max-width: 860px) {
+  .hero-kopie {
+    display: grid; grid-template-rows: 1fr; transition: grid-template-rows .35s ease;
+  }
+  .hero-inhalt {
+    min-height: 0; overflow: clip; transition: opacity .85s ease-in-out, padding .35s ease;
+  }
+  #studio-interaktiv:is([data-fahrt], [data-film]) .hero-kopie {
+    grid-template-rows: 0fr; transition-delay: .75s;
+  }
+  #studio-interaktiv:is([data-fahrt], [data-film]) .hero-inhalt {
+    padding-block: 0; transition-delay: 0s, .75s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-kopie, .hero-inhalt { transition: none; }
+}
