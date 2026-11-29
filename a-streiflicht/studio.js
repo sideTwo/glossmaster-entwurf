@@ -71,7 +71,7 @@
     title.textContent = movie.title;
     badge.textContent = movie.generated ? 'KI-Video' : 'Studioaufnahme';
     cinema.hidden = false;
-    hero.dataset.film = '';
+    hero.dataset.film = link.dataset.studioFilm;
     if (!motion.matches && typeof cinema.animate === 'function') {
       cinema.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
     }
