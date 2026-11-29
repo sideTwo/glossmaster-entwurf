@@ -75,11 +75,8 @@
   .stimme-gross { font-size: clamp(24px, 2.3vw, 38px); font-weight: 650; font-stretch: 112%; line-height: 1.22; }
   .stimme-klein { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--linie); font-size: clamp(19px, 1.5vw, 24px); font-weight: 600; line-height: 1.35; }
   .quelle { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 15px; color: var(--gedimmt); }
-  .zertifikate { position: relative; height: clamp(420px, 40vw, 600px); }
-  .zertifikate figure { position: absolute; border-radius: 18px; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
-  .zertifikate img { width: 100%; height: 100%; object-fit: cover; }
-  .zertifikate figure:first-child { left: 0; top: 0; width: 64%; height: 78%; }
-  .zertifikate figure:last-child { right: 0; bottom: 0; width: 52%; height: 62%; border: 4px solid var(--grund); }
+  .zertifikate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .zertifikate img { display: block; width: 100%; height: auto; border-radius: 12px; }
 
   .faq-raster { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(28px, 5vw, 80px); }
 
@@ -101,7 +98,7 @@
     .vorteil .icon { width: 44px; height: 44px; }
     .kurs .fuss-zeile { flex-wrap: wrap; }
     .bilderreihe { grid-template-columns: minmax(0, 1fr); }
-    .zertifikate { height: 380px; }
+    .zertifikate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
 </head>
@@ -132,10 +129,7 @@
 
 <main>
   <section class="seitenkopf mit-bild">
-    <!-- Seitenkopf (Bilal 2026-11-27): echte Schulungsszene – Marcello poliert gemeinsam mit einem Teilnehmer.
-         WhatsApp-Video, mit Real-ESRGAN hochgerechnet (_material/werkzeuge/academy-kopf-lehre.ps1). Einwilligung des Teilnehmers klären. -->
-    <figure class="bild"><img src="../../assets/video/kopf-lehre-4x5.jpg" alt="Marcello Marino zeigt einem Teilnehmer in der Schulung, wie man die Poliermaschine führt" style="object-position: 50% 30%" /><video class="ki-clip" data-loop="kopf" data-src="../../assets/video/kopf-lehre-4x5.mp4" muted loop playsinline preload="none" aria-hidden="true" style="object-position: 50% 30%"></video></figure>
-    <!-- Standbild (KI-bearbeitet) + Kling-Clip darüber, der erst einblendet, wenn er läuft. Altes Video academy-4x5 (roter Pulli) nicht mehr verwenden. -->
+    <figure class="bild"><img src="../../assets/video/academy-polierpraxis-4x5.jpg" alt="Marcello Marino und ein Teilnehmer bei der Lackkorrektur in der Polierschulung" style="object-position: top center" /><video class="ki-clip" data-loop="kopf" data-src="../../assets/video/academy-polierpraxis-4x5.mp4" muted loop playsinline preload="none" aria-hidden="true" style="object-position: top center"></video></figure>
     <div class="huelle">
       <p class="eyebrow">GlossMaster Academy · Aalen</p>
       <h1>Professionelle Fahrzeug&shy;aufbereitung lernen. <em>Direkt vom Profi.</em></h1>
@@ -291,9 +285,13 @@
           <figcaption class="quelle">Kai Hauer · Google-Bewertung</figcaption>
         </figure>
       </div>
-      <div class="zertifikate">
-        <figure class="streif"><img src="../../assets/bilder/zertifikat-studio.jpg" alt="Kursabschluss mit Zertifikat im Studio unter dem Wabenlicht" loading="lazy" /></figure>
-        <figure><img src="../../assets/bilder/academy-zertifikat.jpg" alt="Teilnehmer mit GlossMaster-Academy-Zertifikat" loading="lazy" /></figure>
+      <div class="zertifikate" role="group" aria-label="Kursabschlüsse in der GlossMaster Academy">
+        <img src="../../assets/bilder/academy-abschluss-01.webp" width="480" height="600" alt="Ein Teilnehmer mit Zertifikat neben Marcello Marino" loading="lazy" />
+        <img src="../../assets/bilder/academy-abschluss-02.webp" width="480" height="600" alt="Marcello und ein Teilnehmer zeigen ein Schulungszertifikat" loading="lazy" />
+        <img src="../../assets/bilder/academy-abschluss-03.webp" width="480" height="600" alt="Ein Teilnehmer hält sein Zertifikat im GlossMaster-Studio" loading="lazy" />
+        <img src="../../assets/bilder/academy-abschluss-04.webp" width="480" height="600" alt="Ein Teilnehmer zeigt sein Zertifikat, Marcello hebt den Daumen" loading="lazy" />
+        <img src="../../assets/bilder/academy-abschluss-05.webp" width="480" height="600" alt="Kursabschluss mit Zertifikat und GlossMaster-Schürze" loading="lazy" />
+        <img src="../../assets/bilder/academy-abschluss-06.webp" width="480" height="600" alt="Zwei Zertifikate nach der Schulung im Studio" loading="lazy" />
       </div>
     </div>
   </section>
