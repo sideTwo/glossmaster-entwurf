@@ -14,7 +14,7 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const links = Array.from(scene.querySelectorAll('[data-studio-film]'));
   const movies = {
-    felge: { title: 'Fahrt zur Felge', x: .46, y: .75, generated: true, continuous: true },
+    felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true },
     licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, zoom: 2.65 },
     lack: { title: 'Heckpolitur', x: .4225, y: .54, generated: true, zoom: 2.25 },
     leder: { title: 'Lederaufbereitung', x: .5425, y: .49, generated: false, zoom: 2.4 },
