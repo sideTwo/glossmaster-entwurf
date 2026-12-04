@@ -13,7 +13,7 @@
 -->
 <link rel="preload" href="../assets/schrift/archivo-latin-wdth-wght.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="stil.css" />
-<link rel="stylesheet" href="studio.css?v=8" />
+<link rel="stylesheet" href="studio.css?v=9" />
 <style>
   /* ---------- Hero ---------- */
   .hero {
@@ -22,7 +22,7 @@
     display: flex; flex-direction: column; justify-content: flex-end;
   }
   .hero-foto { position: absolute; inset: 0; overflow: hidden; }
-  .hero-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 88% 57%; }
+  .hero-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .hero-foto::after {
     content: ""; position: absolute; inset: 0;
     background:
@@ -141,8 +141,8 @@
   }
   @media (max-width: 860px) {
     .hero { min-height: 0; display: block; }
-    .hero-foto { position: relative; inset: auto; width: 100%; aspect-ratio: 4 / 3; }
-    .hero-foto::after { background: linear-gradient(0deg, var(--grund) 0%, rgba(14,15,20,.35) 22%, rgba(14,15,20,0) 42%); }
+    .hero-foto { position: relative; inset: auto; width: 100%; aspect-ratio: var(--studio-mobilformat); }
+    .hero-foto::after { background: linear-gradient(0deg, var(--grund) 0%, rgba(14,15,20,.24) 10%, rgba(14,15,20,0) 28%); }
     .hero-inhalt { padding-top: 12px; }
     .hero-text { max-width: none; }
     .fakten { grid-template-columns: 1fr 1fr; gap: 18px 20px; margin-top: 32px; }
@@ -423,6 +423,6 @@
   <a class="knopf rand" href="https://wa.me/4915259304495">WhatsApp</a>
 </div>
 <script src="video.js" defer></script>
-<script src="studio.js?v=12" defer></script>
+<script src="studio.js?v=13" defer></script>
 </body>
 </html>

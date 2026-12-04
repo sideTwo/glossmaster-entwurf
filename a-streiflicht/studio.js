@@ -31,8 +31,9 @@
     const scale = Math.max(width / 3200, height / 1800);
     const imageWidth = 3200 * scale;
     const imageHeight = 1800 * scale;
-    const left = (width - imageWidth) * .88;
-    const top = (height - imageHeight) * .57;
+    const [imageX, imageY] = getComputedStyle(photo).objectPosition.split(' ').map(value => parseFloat(value) / 100);
+    const left = (width - imageWidth) * imageX;
+    const top = (height - imageHeight) * imageY;
     for (const link of links) {
       const point = movies[link.dataset.studioFilm];
       link.style.left = `${Math.max(24, Math.min(width - 24, left + point.x * imageWidth))}px`;
