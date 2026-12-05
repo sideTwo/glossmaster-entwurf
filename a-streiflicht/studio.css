@@ -6,7 +6,7 @@
 }
 .hero-foto img, .hero-kino video { object-position: var(--studio-bild-x) var(--studio-bild-y); }
 .hero-foto::after { pointer-events: none; }
-.hero-inhalt { pointer-events: none; transition: opacity .85s ease-in-out, transform .85s ease-in-out; }
+.hero-inhalt { pointer-events: none; transition: opacity .5s ease; }
 .hero-inhalt a { pointer-events: auto; }
 .hero-foto .ki-marke { top: 16px; right: 16px; z-index: 2; }
 .hero-punkte { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
@@ -34,6 +34,14 @@
 }
 .hero-kino[hidden] { display: none; }
 .hero-kino video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-kino::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, #0e0f14f5 0%, #0e0f14a8 32%, transparent 68%),
+    linear-gradient(0deg, var(--grund) 0%, transparent 30%);
+  opacity: 0;
+}
+.hero-kino-leiste, .hero-kino .ki-marke, .hero-kino-meldung { z-index: 1; }
 .hero-kino-leiste {
   position: absolute; inset: 0 0 auto; display: flex; align-items: center;
   justify-content: space-between; gap: 10px; padding: 12px var(--rand) 22px;
@@ -52,11 +60,12 @@
   background: var(--grund); border-radius: 6px; font-size: 14px; text-align: center;
 }
 .hero-kino-meldung:empty { display: none; }
-.hero-punkte { transition: opacity .18s ease-out; }
-#studio-interaktiv[data-fahrt] .hero-punkte { opacity: 0; }
-#studio-interaktiv[data-fahrt] .studio-punkt { pointer-events: none; }
+.hero-punkte { transition: opacity .32s ease; }
+#studio-interaktiv:is([data-start], [data-fahrt], [data-film]) .hero-punkte { opacity: 0; }
+#studio-interaktiv:is([data-start], [data-fahrt], [data-film]) .studio-punkt { pointer-events: none; }
 @media (max-width: 860px) {
   .hero-kino { bottom: auto; width: 100%; aspect-ratio: var(--studio-mobilformat); }
+  .hero-kino::after { background: linear-gradient(0deg, var(--grund) 0%, #0e0f143d 10%, transparent 28%); }
   .hero-kino-leiste { padding-top: 8px; }
   .hero-kino-leiste button { padding-inline: 8px; font-size: 13px; }
 }
@@ -66,30 +75,39 @@
 
 #studio-interaktiv[data-film] .hero-inhalt { z-index: 5; }
 #studio-interaktiv:is([data-fahrt], [data-film]) .hero-inhalt { opacity: 0; }
-#studio-interaktiv[data-textfahrt] .hero-inhalt {
-  opacity: calc(1 - var(--textfahrt, 0));
-  transform: translateX(calc(-100vw * var(--textfahrt, 0)));
-  transition: padding .35s ease;
+#studio-interaktiv[data-textfahrt] .hero-inhalt { opacity: 1; }
+#studio-interaktiv[data-textfahrt] .hero-kino::after { opacity: calc(1 - var(--textfahrt, 0)); }
+#studio-interaktiv[data-textfahrt] :is(.hero-kino-leiste, .hero-kino .ki-marke) {
+  opacity: clamp(0, calc((var(--textfahrt, 0) - .1) / .42), 1);
 }
+.hero-inhalt :is(.hero-text > *, .fakten) {
+  --zeilenfahrt: clamp(0, calc((var(--textfahrt, 0) - var(--versatz, 0)) / (1 - var(--versatz, 0))), 1);
+  --schub: calc(var(--zeilenfahrt) * var(--zeilenfahrt) * (3 - 2 * var(--zeilenfahrt)));
+  opacity: calc(1 - var(--schub) * var(--schub));
+  transform: translateX(calc(-1 * (100% + var(--rand)) * var(--schub)));
+  transition: opacity .42s ease, transform .52s cubic-bezier(.22, .61, .36, 1);
+}
+.hero-inhalt h1 { --versatz: .045; }
+.hero-inhalt .lead { --versatz: .10; }
+.hero-inhalt .knoepfe { --versatz: .15; }
+.hero-inhalt .fakten { --versatz: .19; }
+#studio-interaktiv[data-textfahrt] .hero-inhalt :is(.hero-text > *, .fakten) { transition: none; }
 @media (max-width: 860px) {
   .hero-kopie {
-    display: grid; grid-template-rows: 1fr; transition: grid-template-rows .35s ease;
+    display: grid; grid-template-rows: 1fr;
+    transition: grid-template-rows .65s cubic-bezier(.22, .61, .36, 1);
   }
   .hero-inhalt {
-    min-height: 0; overflow: clip; transition: opacity .85s ease-in-out, transform .85s ease-in-out, padding .35s ease;
+    min-height: 0; overflow: clip;
+    transition: opacity .5s ease, padding .65s cubic-bezier(.22, .61, .36, 1);
   }
   #studio-interaktiv:is([data-fahrt], [data-film]):not([data-textfahrt="aktiv"]) .hero-kopie {
-    grid-template-rows: 0fr; transition-delay: .75s;
+    grid-template-rows: 0fr;
   }
   #studio-interaktiv:is([data-fahrt], [data-film]):not([data-textfahrt="aktiv"]) .hero-inhalt {
-    padding-block: 0; transition-delay: 0s, 0s, .75s;
-  }
-}
-@media (max-width: 860px) {
-  #studio-interaktiv[data-film][data-textfahrt="fertig"] :is(.hero-kopie, .hero-inhalt) {
-    transition-delay: 0s;
+    padding-block: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-kopie, .hero-inhalt { transition: none; }
+  .hero-kopie, .hero-inhalt, .hero-punkte, .hero-inhalt :is(.hero-text > *, .fakten) { transition: none; }
 }

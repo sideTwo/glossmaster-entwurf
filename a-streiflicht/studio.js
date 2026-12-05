@@ -15,10 +15,10 @@
   const compact = matchMedia('(max-width: 860px)');
   const links = Array.from(scene.querySelectorAll('[data-studio-film]'));
   const movies = {
-    felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true, textTravel: [.65, 2.5] },
-    licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true, textTravel: [1, 2.5], repeatFrom: 88 / 24 },
-    lack: { title: 'Heckpolitur links', x: .613, y: .452, generated: true, continuous: true, textTravel: [.25, 2.4] },
-    leder: { title: 'Lederaufbereitung', x: .682, y: .547, compact: [.705, .570], generated: true, continuous: true, textTravel: [.45, 2.5] }
+    felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true, textTravel: [.18, 2.35] },
+    licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true, textTravel: [.3, 2.5], repeatFrom: 88 / 24 },
+    lack: { title: 'Heckpolitur links', x: .613, y: .452, generated: true, continuous: true, textTravel: [.1, 2.2] },
+    leder: { title: 'Lederaufbereitung', x: .682, y: .547, compact: [.705, .570], generated: true, continuous: true, textTravel: [.15, 2.35] }
   };
   let pending;
   let active;
@@ -57,8 +57,7 @@
     if (!travel || !hero.dataset.textfahrt) return;
     const [start, end] = travel;
     const progress = Math.max(0, Math.min(1, (video.currentTime - start) / (end - start)));
-    const eased = progress * progress * (3 - 2 * progress);
-    heroText.style.setProperty('--textfahrt', eased);
+    hero.style.setProperty('--textfahrt', progress);
     hero.dataset.textfahrt = progress < 1 ? 'aktiv' : 'fertig';
     if (progress < 1 && !video.paused) textFrame = requestAnimationFrame(syncTravelText);
   }
@@ -69,9 +68,10 @@
     movement?.cancel();
     movement = undefined;
     delete hero.dataset.fahrt;
+    delete hero.dataset.start;
     delete hero.dataset.film;
     delete hero.dataset.textfahrt;
-    heroText.style.removeProperty('--textfahrt');
+    hero.style.removeProperty('--textfahrt');
     cancelAnimationFrame(textFrame);
     cinema.hidden = true;
     scene.inert = false;
@@ -96,7 +96,10 @@
       syncTravelText();
     }
     if (!motion.matches && typeof cinema.animate === 'function') {
-      cinema.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+      cinema.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 480,
+        easing: 'cubic-bezier(.22, .61, .36, 1)'
+      });
     }
     scene.inert = true;
     heroText.inert = true;
@@ -104,6 +107,7 @@
     movement?.cancel();
     movement = undefined;
     delete hero.dataset.fahrt;
+    delete hero.dataset.start;
     updatePlaybackButton();
   }
 
@@ -133,6 +137,7 @@
     pending = link;
     status.textContent = '';
     const autoplay = !motion.matches && !navigator.connection?.saveData;
+    if (autoplay) hero.dataset.start = '';
     video.toggleAttribute('data-detail', !movie.continuous);
     video.toggleAttribute('data-portraet', !movie.continuous && link.dataset.studioFilm === 'lack');
     video.poster = movie.poster || photo.currentSrc || photo.src;
