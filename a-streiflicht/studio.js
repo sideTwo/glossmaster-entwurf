@@ -12,12 +12,13 @@
   const status = cinema.querySelector('[role="status"]');
   const heroText = hero.querySelector('.hero-inhalt');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 860px)');
   const links = Array.from(scene.querySelectorAll('[data-studio-film]'));
   const movies = {
     felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true, textTravel: [.65, 2.5] },
     licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true, textTravel: [1, 2.5], repeatFrom: 88 / 24 },
-    lack: { title: 'Heckpolitur links', x: .475, y: .477, generated: true, continuous: true, textTravel: [.25, 2.4] },
-    leder: { title: 'Lederaufbereitung', x: .617, y: .495, generated: true, continuous: true, textTravel: [.45, 2.5] }
+    lack: { title: 'Heckpolitur links', x: .661, y: .571, compact: [.70, .594], generated: true, continuous: true, textTravel: [.25, 2.4] },
+    leder: { title: 'Lederaufbereitung', x: .603, y: .480, generated: true, continuous: true, textTravel: [.45, 2.5] }
   };
   let pending;
   let active;
@@ -33,10 +34,12 @@
     const [imageX, imageY] = getComputedStyle(photo).objectPosition.split(' ').map(value => parseFloat(value) / 100);
     const left = (width - imageWidth) * imageX;
     const top = (height - imageHeight) * imageY;
+    const compactLayout = compact.matches;
     for (const link of links) {
       const point = movies[link.dataset.studioFilm];
-      link.style.left = `${Math.max(24, Math.min(width - 24, left + point.x * imageWidth))}px`;
-      link.style.top = `${Math.max(24, Math.min(height - 24, top + point.y * imageHeight))}px`;
+      const [x, y] = (compactLayout && point.compact) || [point.x, point.y];
+      link.style.left = `${Math.max(24, Math.min(width - 24, left + x * imageWidth))}px`;
+      link.style.top = `${Math.max(24, Math.min(height - 24, top + y * imageHeight))}px`;
     }
   }
   positionPins();
