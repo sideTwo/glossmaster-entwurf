@@ -16,8 +16,8 @@
   const movies = {
     felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true, textTravel: [.65, 2.5] },
     licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true, textTravel: [1, 2.5], repeatFrom: 88 / 24 },
-    lack: { title: 'Heckpolitur', x: .4225, y: .54, generated: true, zoom: 2.25 },
-    leder: { title: 'Lederaufbereitung', x: .5425, y: .49, generated: false, zoom: 2.4 },
+    lack: { title: 'Heckpolitur', x: .4225, y: .54, generated: true, continuous: true, textTravel: [.25, 2.4] },
+    leder: { title: 'Lederaufbereitung', x: .5425, y: .49, generated: true, continuous: true, textTravel: [.45, 2.5] },
     innen: { title: 'Innenaufbereitung', x: .655, y: .52, generated: true, zoom: 2.5 }
   };
   let pending;
@@ -132,7 +132,7 @@
     status.textContent = '';
     const autoplay = !motion.matches && !navigator.connection?.saveData;
     video.toggleAttribute('data-detail', !movie.continuous);
-    video.toggleAttribute('data-portraet', link.dataset.studioFilm === 'lack');
+    video.toggleAttribute('data-portraet', !movie.continuous && link.dataset.studioFilm === 'lack');
     video.poster = movie.poster || photo.currentSrc || photo.src;
     video.preload = autoplay ? 'auto' : 'none';
     video.src = link.href;
