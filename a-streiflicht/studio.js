@@ -17,8 +17,8 @@
   const movies = {
     felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true, textTravel: [.65, 2.5] },
     licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true, textTravel: [1, 2.5], repeatFrom: 88 / 24 },
-    lack: { title: 'Heckpolitur links', x: .661, y: .571, compact: [.70, .594], generated: true, continuous: true, textTravel: [.25, 2.4] },
-    leder: { title: 'Lederaufbereitung', x: .603, y: .480, generated: true, continuous: true, textTravel: [.45, 2.5] }
+    lack: { title: 'Heckpolitur links', x: .682, y: .547, compact: [.705, .570], generated: true, continuous: true, textTravel: [.25, 2.4] },
+    leder: { title: 'Lederaufbereitung', x: .613, y: .452, generated: true, continuous: true, textTravel: [.45, 2.5] }
   };
   let pending;
   let active;
