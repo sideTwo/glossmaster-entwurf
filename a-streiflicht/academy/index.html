@@ -59,6 +59,11 @@
   /* Business Coaching: gleicher Aufbau wie die anderen Karten (Bilal 2026-11-26), nur breiter und farbig abgesetzt */
   .coaching { grid-column: span 2;
     background: linear-gradient(120deg, rgba(176,75,214,.22), rgba(22,23,31,.6) 55%), var(--flaeche); border-color: rgba(211,155,234,.45); }
+  .coaching-inhalt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .74fr); align-items: center; gap: clamp(16px, 3vw, 36px); }
+  .coaching-text { display: flex; flex-direction: column; gap: 16px; }
+  .coaching-bild { position: relative; justify-self: end; width: min(100%, 320px); margin: 0; overflow: hidden; border-radius: 12px; }
+  .coaching-bild img { display: block; width: 100%; height: auto; }
+  .coaching-bild .ki-marke { top: 8px; right: 8px; }
 
   .ablauf-raster { display: grid; grid-template-columns: 1.2fr 1.8fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
   .ablauf-raster .schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
@@ -94,6 +99,8 @@
   @media (max-width: 560px) {
     .kurse, .vorteile { grid-template-columns: minmax(0, 1fr); }
     .kurs.gross, .coaching { grid-column: auto; }
+    .coaching-inhalt { grid-template-columns: minmax(0, 1fr); }
+    .coaching-bild { justify-self: start; width: min(100%, 260px); }
     .vorteil { padding: 22px 18px; gap: 14px; grid-template-columns: 44px minmax(0, 1fr); }
     .vorteil .icon { width: 44px; height: 44px; }
     .kurs .fuss-zeile { flex-wrap: wrap; }
@@ -239,9 +246,17 @@
           <div class="fuss-zeile"><span class="preis">459 €</span><a class="knopf rand" href="https://glossmaster.de/product/scheinwerfer-aufbereitung-schulung/">Buchen</a></div>
         </article>
         <article class="kurs coaching">
-          <span class="dauer">Persönliches Coaching · per Telefon oder Video</span>
-          <h3>Business Coaching</h3>
-          <ul class="haken"><li>Marketing, Content und Social Media</li><li>Preise und Kundengewinnung</li><li>Produkte, Technik und Abläufe</li></ul>
+          <div class="coaching-inhalt">
+            <div class="coaching-text">
+              <span class="dauer">Persönliches Coaching · per Telefon oder Video</span>
+              <h3>Business Coaching</h3>
+              <ul class="haken"><li>Marketing, Content und Social Media</li><li>Preise und Kundengewinnung</li><li>Produkte, Technik und Abläufe</li></ul>
+            </div>
+            <figure class="coaching-bild">
+              <img src="../../assets/bilder/business-tafel-ki-4x3.jpg" width="960" height="720" loading="lazy" alt="Marcello Marino erklärt den Lackaufbau an einer Tafel" />
+              <figcaption class="ki-marke">KI-bearbeitet</figcaption>
+            </figure>
+          </div>
           <div class="fuss-zeile"><span class="preis">999 €</span><a class="knopf voll" href="https://glossmaster.de/product/autoaufbereitung-business-coaching/">Coaching buchen</a></div>
         </article>
       </div>
