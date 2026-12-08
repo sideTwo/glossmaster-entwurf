@@ -19,8 +19,9 @@
 .studio-punkt:is(:hover, :focus-visible) { background: var(--violett); z-index: 1; }
 .studio-punkt-felge { left: 28%; top: 75%; }
 .studio-punkt-licht { left: 42%; top: 67%; }
-.studio-punkt-lack { left: 47%; top: 45.2%; }
-.studio-punkt-leder { left: 55%; top: 54.7%; }
+.studio-punkt-lack { left: 43.6%; top: 43.7%; }
+.studio-punkt-leder { left: 49.6%; top: 52.2%; }
+.studio-punkt-haube { left: 51.3%; top: 60%; }
 .studio-punkt-label {
   position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
   padding: 6px 9px; border: 1px solid var(--linie); border-radius: 6px;
