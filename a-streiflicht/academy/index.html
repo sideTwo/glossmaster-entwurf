@@ -60,6 +60,10 @@
   /* Business Coaching: gleicher Aufbau wie die anderen Karten (Bilal 2026-11-26), nur breiter und farbig abgesetzt */
   .coaching { grid-column: span 2;
     background: linear-gradient(120deg, rgba(176,75,214,.22), rgba(22,23,31,.6) 55%), var(--flaeche); border-color: rgba(211,155,234,.45); }
+  @media (min-width: 1081px) {
+    .kurse .kurs-glas { grid-column: span 2; }
+    .kurse .coaching { grid-column: 1 / -1; }
+  }
   .coaching .kurs-video { object-position: center 18%; }
 
   .ablauf-raster { display: grid; grid-template-columns: 1.2fr 1.8fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
@@ -75,7 +79,9 @@
   /* Teilnehmerstimmen mit Zertifikat-Fotos */
   .stimmen-raster { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
   .stimme-gross { font-size: clamp(24px, 2.3vw, 38px); font-weight: 650; font-stretch: 112%; line-height: 1.22; }
-  .stimme-klein { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--linie); font-size: clamp(19px, 1.5vw, 24px); font-weight: 600; line-height: 1.35; }
+  .stimmen-raster figure { margin-top: 28px; }
+  .stimmen-raster figure + figure { padding-top: 24px; border-top: 1px solid var(--linie); }
+  .stimme-klein { font-size: clamp(19px, 1.5vw, 24px); font-weight: 600; line-height: 1.35; }
   .quelle { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 15px; color: var(--gedimmt); }
   .zertifikate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .zertifikate img { display: block; width: 100%; height: auto; border-radius: 12px; }
@@ -241,6 +247,12 @@
           <ul class="haken"><li>Vorbereiten und abkleben</li><li>Mehrstufig schleifen</li><li>Polieren bis zur klaren Sicht</li></ul>
           <div class="fuss-zeile"><span class="preis">459 €</span><a class="knopf rand" href="https://glossmaster.de/product/scheinwerfer-aufbereitung-schulung/">Buchen</a></div>
         </article>
+        <article class="kurs kurs-glas" id="glaspolitur">
+          <span class="dauer">1:1-Schulung</span>
+          <h3>Glaspolitur Schulung – Kratzer aus Autoscheiben entfernen</h3>
+          <p>Lerne in meiner persönlichen 1:1-Schulung, wie du Kratzer auf Front-, Heck- und Seitenscheiben fachgerecht beurteilst, Glas schleifst und polierst und welche Werkzeuge und Techniken dafür geeignet sind. Auch die Grenzen der Glasbearbeitung und die Vermeidung optischer Verzerrungen sind wichtige Bestandteile.</p>
+          <div class="fuss-zeile"><span class="preis">459 €</span><a class="knopf rand" href="https://wa.me/4915259304495?text=Hallo%20Marcello%2C%20ich%20interessiere%20mich%20f%C3%BCr%20die%20Glaspolitur-Schulung.">Schulung anfragen</a></div>
+        </article>
         <article class="kurs coaching">
           <video class="kurs-video" data-loop="karte" data-src="../../assets/video/business-gm-4x3.mp4?v=2" poster="../../assets/video/business-gm-4x3.jpg?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>
           <span class="ki-marke">KI-bearbeitet</span>
@@ -251,7 +263,7 @@
           <div class="fuss-zeile"><span class="preis">999 €</span><a class="knopf voll" href="https://glossmaster.de/product/autoaufbereitung-business-coaching/">Coaching buchen</a></div>
         </article>
       </div>
-      <p class="kurse-fuss">Preise inkl. MwSt. Gebucht wird im Shop, den Termin stimme ich danach mit dir ab.</p>
+      <p class="kurse-fuss">Preise inkl. MwSt. Den Termin stimme ich nach deiner Buchung oder Anfrage mit dir ab.</p>
     </div>
   </section>
 
@@ -280,16 +292,20 @@
   <section class="abschnitt" aria-labelledby="t-stimmen">
     <div class="huelle stimmen-raster">
       <div>
-        <p class="eyebrow">Teilnehmer über die Academy</p>
-        <h2 id="t-stimmen" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Bewertungen von Teilnehmern</h2>
+        <p class="eyebrow">Google-Bewertungen</p>
+        <h2 id="t-stimmen">Teilnehmer über <em>die Academy.</em></h2>
         <figure>
+          <span class="bewertung-sterne" role="img" aria-label="5 von 5 Sternen">★★★★★</span>
           <blockquote class="stimme-gross">„Ich habe bei Marcello eine 2 Tages Komplett Aufbereitungsschulung gemacht und bin voll und ganz zufrieden. […] Er ist sich für nichts zu schade und ist für jede Frage offen.“</blockquote>
           <figcaption class="quelle">Viajacko · Google-Bewertung</figcaption>
         </figure>
         <figure>
+          <span class="bewertung-sterne" role="img" aria-label="5 von 5 Sternen">★★★★★</span>
           <blockquote class="stimme-klein">„War hier zur Schulung. Der Chef weiß von was Er Redet. Sehr zum empfehlen…“</blockquote>
           <figcaption class="quelle">Kai Hauer · Google-Bewertung</figcaption>
         </figure>
+        <p class="bewertung-hinweis">Auszüge aus Google-Rezensionen, abgeglichen mit den veröffentlichten Bewertungen auf glossmaster.de. Ob die Verfasser die jeweilige Leistung gebucht haben, wurde nicht zusätzlich geprüft.</p>
+        <div class="knoepfe bewertungen-link"><a class="knopf rand" href="https://www.google.com/maps/search/?api=1&amp;query=GlossMaster%2C%20Carl-Zeiss-Stra%C3%9Fe%2087%2C%2073431%20Aalen">Alle Google-Bewertungen ansehen</a></div>
       </div>
       <div class="zertifikate" role="group" aria-label="Kursabschlüsse in der GlossMaster Academy">
         <img src="../../assets/bilder/academy-abschluss-01.webp" width="480" height="600" alt="Ein Teilnehmer mit Zertifikat neben Marcello Marino" loading="lazy" />

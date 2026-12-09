@@ -245,3 +245,8 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--violett-hell); }
   .lichtkante::before, .streif::after { display: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Google-Bewertungen in den bestehenden Kundenstimmen */
+.bewertung-sterne { display: block; margin-bottom: 10px; color: #e7c78c; font-size: 19px; line-height: 1; letter-spacing: .12em; }
+.bewertung-hinweis { margin-top: 24px; color: var(--gedimmt); font-size: 15px; }
+.bewertungen-link { margin-top: 16px; }
