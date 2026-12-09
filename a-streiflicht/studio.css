@@ -26,14 +26,14 @@
   padding-bottom: calc(var(--wabe-hoehe) / 4);
   pointer-events: none;
 }
-.hero-punkte[data-angedockt] {
+.hero-punkte:is([data-angedockt], [data-kontur]) {
   display: block;
   translate: none;
   width: var(--studio-gruppe-breite);
   height: var(--studio-gruppe-hoehe);
   padding: 0;
 }
-.hero-punkte[data-angedockt] .studio-punkt {
+.hero-punkte:is([data-angedockt], [data-kontur]) .studio-punkt {
   position: absolute;
   left: var(--studio-zelle-x);
   top: var(--studio-zelle-y);
@@ -50,6 +50,13 @@
   font-size: 13px;
   font-weight: 650;
   text-align: center;
+}
+.hero-punkte[data-kontur] .hero-punkte-titel {
+  top: auto;
+  bottom: calc(100% + 6px);
+  left: calc(var(--studio-kontur-wabe-breite) / 2);
+  width: max-content;
+  translate: -50% 0;
 }
 .studio-punkt {
   position: relative;
@@ -70,17 +77,6 @@
 .studio-punkt-licht { grid-area: 1 / 5 / auto / span 2; }
 .studio-punkt-leder { grid-area: 2 / 2 / auto / span 2; }
 .studio-punkt-haube { grid-area: 2 / 4 / auto / span 2; }
-@media (width > 860px) {
-  .hero-punkte:not([data-angedockt]) {
-    grid-template-columns: repeat(5, calc(var(--wabe-breite) / 2));
-    grid-template-rows: repeat(3, calc(var(--wabe-hoehe) * .75));
-  }
-  .hero-punkte:not([data-angedockt]) .studio-punkt-licht { grid-area: 1 / 2 / auto / span 2; }
-  .hero-punkte:not([data-angedockt]) .studio-punkt-felge { grid-area: 2 / 1 / auto / span 2; }
-  .hero-punkte:not([data-angedockt]) .studio-punkt-lack { grid-area: 2 / 3 / auto / span 2; }
-  .hero-punkte:not([data-angedockt]) .studio-punkt-leder { grid-area: 3 / 2 / auto / span 2; }
-  .hero-punkte:not([data-angedockt]) .studio-punkt-haube { grid-area: 3 / 4 / auto / span 2; }
-}
 .studio-wabe {
   position: absolute;
   inset: 0;

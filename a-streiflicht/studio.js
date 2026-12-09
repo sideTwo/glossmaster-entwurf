@@ -12,6 +12,14 @@
     leder: [[1635, 350], [1806, 325], [1965, 365], [1953, 496], [1782, 521], [1623, 481]],
     haube: [[1965, 365], [2124, 339], [2283, 383], [2271, 514], [2100, 539], [1953, 496]]
   };
+  // Centres from Bilal's marked screenshot, mapped back to the same 3200 × 1800 poster.
+  const contourCentres = {
+    licht: [2053, 569],
+    felge: [2098, 667],
+    lack: [2174, 752],
+    leder: [2291, 841],
+    haube: [2370, 905]
+  };
   const lightButtons = [...lightPanel.querySelectorAll('.studio-punkt')].map(button => {
     const outlines = button.querySelectorAll('.studio-wabe polygon');
     return { button, outlines, defaultPoints: outlines[0].getAttribute('points') };
@@ -53,7 +61,9 @@
     const groupHeight = (539 - 149) * scale;
     const docked = width < 1600 && groupLeft >= 6 && groupLeft + groupWidth <= width - 6 &&
       groupTop >= 2 && groupTop + groupHeight < height;
+    const alongContour = !docked && !compact.matches;
     lightPanel.toggleAttribute('data-angedockt', docked);
+    lightPanel.toggleAttribute('data-kontur', alongContour);
 
     if (docked) {
       lightPanel.style.setProperty('--studio-decke-x', groupLeft + 'px');
@@ -82,23 +92,44 @@
       return;
     }
 
-    // On wide crops, anchor the controls in the gap between the windshield and Marcello.
-    const cellWidth = Math.max(66, Math.min(compact.matches ? 140 : 100, imageWidth * .085));
-    const cellHeight = Math.max(44, Math.min(compact.matches ? 66 : 52, imageHeight * .074));
+    lightButtons.forEach(({ outlines, defaultPoints }) => {
+      outlines.forEach(outline => outline.setAttribute('points', defaultPoints));
+    });
+
+    if (alongContour) {
+      const [firstX, firstY] = contourCentres.licht;
+      const [lastX, lastY] = contourCentres.haube;
+      const cellWidth = Math.max(72, Math.min(92, 116 * scale));
+      const cellHeight = Math.max(44, Math.min(58, 90 * scale));
+      const panelWidth = (lastX - firstX) * scale + cellWidth;
+      const panelHeight = (lastY - firstY) * scale + cellHeight;
+      const panelLeft = Math.max(12, Math.min(width - panelWidth - 12, left + firstX * scale - cellWidth / 2));
+      const panelTop = Math.max(32, Math.min(height - panelHeight - 12, top + firstY * scale - cellHeight / 2));
+      lightPanel.style.setProperty('--studio-decke-x', panelLeft + 'px');
+      lightPanel.style.setProperty('--studio-decke-y', panelTop + 'px');
+      lightPanel.style.setProperty('--studio-gruppe-breite', panelWidth + 'px');
+      lightPanel.style.setProperty('--studio-gruppe-hoehe', panelHeight + 'px');
+      lightPanel.style.setProperty('--studio-kontur-wabe-breite', cellWidth + 'px');
+      lightButtons.forEach(({ button }) => {
+        const [x, y] = contourCentres[button.dataset.studioFilm];
+        button.style.setProperty('--studio-zelle-x', (x - firstX) * scale + 'px');
+        button.style.setProperty('--studio-zelle-y', (y - firstY) * scale + 'px');
+        button.style.setProperty('--studio-zelle-breite', cellWidth + 'px');
+        button.style.setProperty('--studio-zelle-hoehe', cellHeight + 'px');
+      });
+      return;
+    }
+
+    const cellWidth = Math.max(66, Math.min(140, imageWidth * .085));
+    const cellHeight = Math.max(44, Math.min(66, imageHeight * .074));
     const minCentre = cellWidth * 1.5 + 12;
-    const anchorX = compact.matches ? 2136 : 2350;
-    const centreX = Math.max(minCentre, Math.min(width - minCentre, left + anchorX * scale));
-    const panelTop = compact.matches
-      ? Math.max(14, top + 208 * scale + cellHeight * .32)
-      : Math.max(14, top + 975 * scale - cellHeight * 2.5 - 44);
+    const centreX = Math.max(minCentre, Math.min(width - minCentre, left + 2136 * scale));
+    const panelTop = Math.max(14, top + 208 * scale + cellHeight * .32);
 
     hero.style.setProperty('--studio-wabe-breite', cellWidth + 'px');
     hero.style.setProperty('--studio-wabe-hoehe', cellHeight + 'px');
     lightPanel.style.setProperty('--studio-decke-x', centreX + 'px');
     lightPanel.style.setProperty('--studio-decke-y', panelTop + 'px');
-    lightButtons.forEach(({ outlines, defaultPoints }) => {
-      outlines.forEach(outline => outline.setAttribute('points', defaultPoints));
-    });
   }
 
   positionCeilingLights();
