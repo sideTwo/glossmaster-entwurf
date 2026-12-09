@@ -9,23 +9,6 @@
 .hero-inhalt { pointer-events: none; transition: opacity .5s ease; }
 .hero-inhalt a { pointer-events: auto; }
 .hero-foto .ki-marke { top: 16px; right: 16px; z-index: 2; }
-.hero-waben-anschluss {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 3;
-  pointer-events: none;
-  transition: opacity .32s ease;
-}
-.hero-waben-anschluss line {
-  visibility: hidden;
-  stroke: #eeedf4;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 2px #eeedf48c);
-}
-.hero-waben-anschluss line[data-sichtbar] { visibility: visible; }
 .hero-punkte {
   --wabe-breite: var(--studio-wabe-breite, clamp(90px, 8vw, 128px));
   --wabe-hoehe: var(--studio-wabe-hoehe, clamp(44px, 3.9vw, 61px));
@@ -40,6 +23,21 @@
   padding-bottom: calc(var(--wabe-hoehe) / 4);
   pointer-events: none;
 }
+.hero-punkte[data-angedockt] {
+  display: block;
+  translate: none;
+  width: var(--studio-gruppe-breite);
+  height: var(--studio-gruppe-hoehe);
+  padding: 0;
+}
+.hero-punkte[data-angedockt] .studio-punkt {
+  position: absolute;
+  left: var(--studio-zelle-x);
+  top: var(--studio-zelle-y);
+  width: var(--studio-zelle-breite);
+  height: var(--studio-zelle-hoehe);
+}
+.hero-punkte[data-angedockt] .studio-punkt:active { transform: none; }
 .hero-punkte-titel {
   position: absolute;
   top: calc(100% + 10px);
@@ -238,7 +236,7 @@
 }
 .hero-kino-meldung:empty { display: none; }
 .hero-punkte { transition: opacity .32s ease; }
-#studio-interaktiv:is([data-start], [data-fahrt], [data-film]) :is(.hero-punkte, .hero-waben-anschluss) { opacity: 0; }
+#studio-interaktiv:is([data-start], [data-fahrt], [data-film]) .hero-punkte { opacity: 0; }
 #studio-interaktiv:is([data-start], [data-fahrt], [data-film]) .studio-punkt { pointer-events: none; }
 @media (max-width: 860px) {
   .hero-kino { bottom: auto; width: 100%; aspect-ratio: var(--studio-mobilformat); }

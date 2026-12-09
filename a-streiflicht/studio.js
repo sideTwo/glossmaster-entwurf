@@ -3,13 +3,19 @@
   if (!hero) return;
   const scene = hero.querySelector('.hero-foto');
   const photo = scene.querySelector('img');
-  const lightLines = scene.querySelectorAll('.hero-waben-anschluss line');
-  // Coordinates on the 3200 × 1800 poster and in the matching button's 136 × 62 outline.
-  const lightConnections = [
-    { source: [1630, 149], column: 0, vertex: [72, 2] },
-    { source: [1986, 172], column: 1, vertex: [72, 2] },
-    { source: [2434, 154], column: 2, vertex: [8, 17] }
-  ];
+  const lightPanel = scene.querySelector('.hero-punkte');
+  // Vertices on the 3200 × 1800 poster. The first three cells share edges with the photographed LEDs.
+  const lightCells = {
+    felge: [[1470, 180], [1630, 149], [1818, 194], [1806, 325], [1635, 350], [1460, 310]],
+    lack: [[1818, 194], [1986, 172], [2136, 208], [2124, 339], [1965, 365], [1806, 325]],
+    licht: [[2136, 208], [2310, 188], [2470, 226], [2458, 357], [2283, 383], [2124, 339]],
+    leder: [[1635, 350], [1806, 325], [1965, 365], [1953, 496], [1782, 521], [1623, 481]],
+    haube: [[1965, 365], [2124, 339], [2283, 383], [2271, 514], [2100, 539], [1953, 496]]
+  };
+  const lightButtons = [...lightPanel.querySelectorAll('.studio-punkt')].map(button => {
+    const outlines = button.querySelectorAll('.studio-wabe polygon');
+    return { button, outlines, defaultPoints: outlines[0].getAttribute('points') };
+  });
   const cinema = hero.querySelector('#studio-film');
   const video = cinema.querySelector('video');
   const title = cinema.querySelector('#studio-film-titel');
@@ -34,41 +40,61 @@
 
   function positionCeilingLights() {
     const { clientWidth: width, clientHeight: height } = scene;
-    const frameWidth = photo.naturalWidth || 3200;
-    const frameHeight = photo.naturalHeight || 1800;
-    const scale = Math.max(width / frameWidth, height / frameHeight);
-    const imageWidth = frameWidth * scale;
-    const imageHeight = frameHeight * scale;
+    const scale = Math.max(width / 3200, height / 1800);
+    const imageWidth = 3200 * scale;
+    const imageHeight = 1800 * scale;
     const [imageX, imageY] = getComputedStyle(photo).objectPosition.split(' ').map(value => parseFloat(value) / 100);
     const left = (width - imageWidth) * imageX;
     const top = (height - imageHeight) * imageY;
 
-    // Junction of the two lower LED segments in the 3200 × 1800 poster.
-    const junctionX = left + imageWidth * (2136 / 3200);
-    const junctionY = top + imageHeight * (208 / 1800);
+    const groupLeft = left + 1460 * scale;
+    const groupTop = top + 149 * scale;
+    const groupWidth = (2470 - 1460) * scale;
+    const groupHeight = (539 - 149) * scale;
+    const docked = groupLeft >= 6 && groupLeft + groupWidth <= width - 6 &&
+      groupTop >= 2 && groupTop + groupHeight < height;
+    lightPanel.toggleAttribute('data-angedockt', docked);
+
+    if (docked) {
+      lightPanel.style.setProperty('--studio-decke-x', groupLeft + 'px');
+      lightPanel.style.setProperty('--studio-decke-y', groupTop + 'px');
+      lightPanel.style.setProperty('--studio-gruppe-breite', groupWidth + 'px');
+      lightPanel.style.setProperty('--studio-gruppe-hoehe', groupHeight + 'px');
+
+      lightButtons.forEach(({ button, outlines }) => {
+        const vertices = lightCells[button.dataset.studioFilm];
+        const xs = vertices.map(([x]) => x);
+        const ys = vertices.map(([, y]) => y);
+        const cellLeft = Math.min(...xs);
+        const cellTop = Math.min(...ys);
+        const cellWidth = (Math.max(...xs) - cellLeft) * scale;
+        const cellHeight = Math.max(44, (Math.max(...ys) - cellTop) * scale);
+        const points = vertices.map(([x, y]) =>
+          [(x - cellLeft) * scale * 136 / cellWidth, (y - cellTop) * scale * 62 / cellHeight].join(',')
+        ).join(' ');
+
+        button.style.setProperty('--studio-zelle-x', (cellLeft - 1460) * scale + 'px');
+        button.style.setProperty('--studio-zelle-y', (cellTop - 149) * scale + 'px');
+        button.style.setProperty('--studio-zelle-breite', cellWidth + 'px');
+        button.style.setProperty('--studio-zelle-hoehe', cellHeight + 'px');
+        outlines.forEach(outline => outline.setAttribute('points', points));
+      });
+      return;
+    }
+
+    // Keep the five controls grouped inside the image when the ceiling is cropped.
     const cellWidth = Math.max(66, Math.min(140, imageWidth * .085));
     const cellHeight = Math.max(44, Math.min(66, imageHeight * .074));
-    const centreOffset = (72 / 136 - .5) * cellWidth;
     const minCentre = cellWidth * 1.5 + 12;
-    const centreX = Math.max(minCentre, Math.min(width - minCentre, junctionX + cellHeight * .14 - centreOffset));
-    const panelTop = Math.max(14, junctionY + cellHeight * .32);
+    const centreX = Math.max(minCentre, Math.min(width - minCentre, left + 2136 * scale));
+    const panelTop = Math.max(14, top + 208 * scale + cellHeight * .32);
 
     hero.style.setProperty('--studio-wabe-breite', cellWidth + 'px');
     hero.style.setProperty('--studio-wabe-hoehe', cellHeight + 'px');
-    hero.style.setProperty('--studio-decke-x', centreX + 'px');
-    hero.style.setProperty('--studio-decke-y', panelTop + 'px');
-
-    lightConnections.forEach(({ source, column, vertex }, index) => {
-      const line = lightLines[index];
-      const x = left + imageWidth * (source[0] / 3200);
-      const y = top + imageHeight * (source[1] / 1800);
-      const targetX = centreX + cellWidth * (column - 1.5 + vertex[0] / 136);
-      const targetY = panelTop + cellHeight * (vertex[1] / 62);
-      line.setAttribute('x1', x);
-      line.setAttribute('y1', y);
-      line.setAttribute('x2', targetX);
-      line.setAttribute('y2', targetY);
-      line.toggleAttribute('data-sichtbar', x >= 0 && x < width && y >= 0 && y < targetY);
+    lightPanel.style.setProperty('--studio-decke-x', centreX + 'px');
+    lightPanel.style.setProperty('--studio-decke-y', panelTop + 'px');
+    lightButtons.forEach(({ outlines, defaultPoints }) => {
+      outlines.forEach(outline => outline.setAttribute('points', defaultPoints));
     });
   }
 
