@@ -58,12 +58,9 @@
   .kurs.gross h3 { font-size: clamp(30px, 2.8vw, 44px); }
   .kurse-fuss { margin-top: 20px; font-size: 15px; color: var(--gedimmt); }
 
-  /* Business Coaching: gleicher Aufbau wie die anderen Karten (Bilal 2026-11-26), nur breiter und farbig abgesetzt */
-  .coaching { grid-column: span 2;
+  /* Business Coaching behält den farbigen Rahmen der Academy. */
+  .coaching {
     background: linear-gradient(120deg, rgba(176,75,214,.22), rgba(22,23,31,.6) 55%), var(--flaeche); border-color: rgba(211,155,234,.45); }
-  @media (min-width: 1081px) {
-    .kurse .coaching { grid-column: 1 / -1; }
-  }
   .coaching .kurs-video { object-position: center 18%; }
 
   .ablauf-raster { display: grid; grid-template-columns: 1.2fr 1.8fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
@@ -90,6 +87,7 @@
 
   @media (max-width: 1080px) {
     .kurse { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kurs.gross { grid-column: auto; }
     .vorteile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
@@ -101,7 +99,6 @@
   }
   @media (max-width: 560px) {
     .kurse, .vorteile { grid-template-columns: minmax(0, 1fr); }
-    .kurs.gross, .coaching { grid-column: auto; }
     .vorteil { padding: 22px 18px; gap: 14px; grid-template-columns: 44px minmax(0, 1fr); }
     .vorteil .icon { width: 44px; height: 44px; }
     .kurs .fuss-zeile { flex-wrap: wrap; }
