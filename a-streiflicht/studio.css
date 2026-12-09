@@ -70,16 +70,47 @@
 
 @keyframes studio-play-hinweis {
   0%, 100% { transform: translateX(0); }
-  45% { color: #f6e2bf; transform: translateX(2px) scale(1.18); }
+  45% { color: #fae1b5; transform: translateX(2px) scale(1.3); }
+}
+@keyframes studio-punkt-hinweis {
+  0% { opacity: 0; transform: scale(1); }
+  28% { opacity: .8; }
+  100% { opacity: 0; transform: scale(1.25, 1.28); }
+}
+@keyframes studio-motiv-hinweis {
+  0%, 100% { transform: none; }
+  50% { transform: var(--studio-motiv-bewegung); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .studio-punkt-play::after {
-    animation: studio-play-hinweis .52s ease-in-out var(--hinweis-zeit, .6s);
+  .studio-punkt {
+    --hinweis-zeit: .4s;
+    --studio-motiv-bewegung: scale(1.16);
   }
-  .studio-punkt-licht { --hinweis-zeit: .84s; }
-  .studio-punkt-lack { --hinweis-zeit: .72s; }
-  .studio-punkt-leder { --hinweis-zeit: .96s; }
-  .studio-punkt-haube { --hinweis-zeit: 1.08s; }
+  .studio-punkt-felge { --studio-motiv-bewegung: rotate(55deg); }
+  .studio-punkt-lack { --hinweis-zeit: .62s; --studio-motiv-bewegung: translate(2px, -1px) rotate(-8deg); }
+  .studio-punkt-licht { --hinweis-zeit: .84s; --studio-motiv-bewegung: scale(1.22); }
+  .studio-punkt-leder { --hinweis-zeit: 1.06s; --studio-motiv-bewegung: rotate(-8deg); }
+  .studio-punkt-haube { --hinweis-zeit: 1.28s; --studio-motiv-bewegung: translateX(2px) rotate(-7deg); }
+  .studio-punkt::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 1px solid #d3b991;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    animation: studio-punkt-hinweis .72s ease-out var(--hinweis-zeit);
+  }
+  .studio-icon {
+    animation: studio-motiv-hinweis .55s ease-in-out var(--hinweis-zeit);
+    transition: transform .22s ease-out;
+  }
+  .studio-punkt-play::after {
+    animation: studio-play-hinweis .55s ease-in-out var(--hinweis-zeit);
+  }
+  .studio-punkt:is(:hover, :focus-visible) .studio-icon {
+    transform: var(--studio-motiv-bewegung);
+  }
 }
 @media (max-width: 860px) {
   .hero-punkte {
