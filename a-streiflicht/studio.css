@@ -8,6 +8,9 @@
 .hero-foto::after { pointer-events: none; }
 .hero-inhalt { pointer-events: none; transition: opacity .5s ease; }
 .hero-inhalt a { pointer-events: auto; }
+@media (width > 860px) {
+  .hero-text { position: relative; top: calc(-1 * clamp(20px, 4.2svh, 48px)); }
+}
 .hero-foto .ki-marke { top: 16px; right: 16px; z-index: 2; }
 .hero-punkte {
   --wabe-breite: var(--studio-wabe-breite, clamp(90px, 8vw, 128px));

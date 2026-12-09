@@ -51,7 +51,7 @@
     const groupTop = top + 149 * scale;
     const groupWidth = (2470 - 1460) * scale;
     const groupHeight = (539 - 149) * scale;
-    const docked = groupLeft >= 6 && groupLeft + groupWidth <= width - 6 &&
+    const docked = width < 1600 && groupLeft >= 6 && groupLeft + groupWidth <= width - 6 &&
       groupTop >= 2 && groupTop + groupHeight < height;
     lightPanel.toggleAttribute('data-angedockt', docked);
 
@@ -82,15 +82,15 @@
       return;
     }
 
-    // On wide crops the car roof becomes the anchor when the ceiling is out of frame.
-    const cellWidth = Math.max(66, Math.min(compact.matches ? 140 : 112, imageWidth * .085));
-    const cellHeight = Math.max(44, Math.min(66, imageHeight * .074));
+    // On wide crops, anchor the controls in the gap between the windshield and Marcello.
+    const cellWidth = Math.max(66, Math.min(compact.matches ? 140 : 100, imageWidth * .085));
+    const cellHeight = Math.max(44, Math.min(compact.matches ? 66 : 60, imageHeight * .074));
     const minCentre = cellWidth * 1.5 + 12;
-    const anchorX = compact.matches ? 2136 : 2190;
+    const anchorX = compact.matches ? 2136 : 2320;
     const centreX = Math.max(minCentre, Math.min(width - minCentre, left + anchorX * scale));
     const panelTop = compact.matches
       ? Math.max(14, top + 208 * scale + cellHeight * .32)
-      : Math.max(14, top + 752 * scale - cellHeight * 1.75 - 44);
+      : Math.max(14, top + 860 * scale - cellHeight * 1.75 - 44);
 
     hero.style.setProperty('--studio-wabe-breite', cellWidth + 'px');
     hero.style.setProperty('--studio-wabe-hoehe', cellHeight + 'px');
