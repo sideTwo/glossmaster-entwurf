@@ -12,14 +12,11 @@
     leder: [[1635, 350], [1806, 325], [1965, 365], [1953, 496], [1782, 521], [1623, 481]],
     haube: [[1965, 365], [2124, 339], [2283, 383], [2271, 514], [2100, 539], [1953, 496]]
   };
-  // Centres from Bilal's marked screenshot, mapped back to the same 3200 × 1800 poster.
-  const contourCentres = {
-    licht: [2053, 569],
-    felge: [2098, 667],
-    lack: [2174, 752],
-    leder: [2291, 841],
-    haube: [2370, 905]
-  };
+  // The marked start and end points on the 3200 × 1800 poster define the diagonal.
+  const contourOrder = ['licht', 'felge', 'lack', 'leder', 'haube'];
+  const contourStart = [2053, 569];
+  const contourEnd = [2370, 905];
+  const symmetricCell = '68,2 134,17 134,45 68,60 2,45 2,17';
   const lightButtons = [...lightPanel.querySelectorAll('.studio-punkt')].map(button => {
     const outlines = button.querySelectorAll('.studio-wabe polygon');
     return { button, outlines, defaultPoints: outlines[0].getAttribute('points') };
@@ -93,16 +90,19 @@
     }
 
     lightButtons.forEach(({ outlines, defaultPoints }) => {
-      outlines.forEach(outline => outline.setAttribute('points', defaultPoints));
+      const points = alongContour ? symmetricCell : defaultPoints;
+      outlines.forEach(outline => outline.setAttribute('points', points));
     });
 
     if (alongContour) {
-      const [firstX, firstY] = contourCentres.licht;
-      const [lastX, lastY] = contourCentres.haube;
+      const [firstX, firstY] = contourStart;
+      const [lastX, lastY] = contourEnd;
       const cellWidth = Math.max(72, Math.min(92, 116 * scale));
       const cellHeight = Math.max(44, Math.min(58, 90 * scale));
-      const panelWidth = (lastX - firstX) * scale + cellWidth;
-      const panelHeight = (lastY - firstY) * scale + cellHeight;
+      const spanX = (lastX - firstX) * scale;
+      const spanY = (lastY - firstY) * scale;
+      const panelWidth = spanX + cellWidth;
+      const panelHeight = spanY + cellHeight;
       const panelLeft = Math.max(12, Math.min(width - panelWidth - 12, left + firstX * scale - cellWidth / 2));
       const panelTop = Math.max(32, Math.min(height - panelHeight - 12, top + firstY * scale - cellHeight / 2));
       lightPanel.style.setProperty('--studio-decke-x', panelLeft + 'px');
@@ -111,9 +111,9 @@
       lightPanel.style.setProperty('--studio-gruppe-hoehe', panelHeight + 'px');
       lightPanel.style.setProperty('--studio-kontur-wabe-breite', cellWidth + 'px');
       lightButtons.forEach(({ button }) => {
-        const [x, y] = contourCentres[button.dataset.studioFilm];
-        button.style.setProperty('--studio-zelle-x', (x - firstX) * scale + 'px');
-        button.style.setProperty('--studio-zelle-y', (y - firstY) * scale + 'px');
+        const progress = contourOrder.indexOf(button.dataset.studioFilm) / (contourOrder.length - 1);
+        button.style.setProperty('--studio-zelle-x', spanX * progress + 'px');
+        button.style.setProperty('--studio-zelle-y', spanY * progress + 'px');
         button.style.setProperty('--studio-zelle-breite', cellWidth + 'px');
         button.style.setProperty('--studio-zelle-hoehe', cellHeight + 'px');
       });
