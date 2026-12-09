@@ -169,9 +169,12 @@
 .hero-inhalt .fakten { --versatz: .19; }
 #studio-interaktiv[data-textfahrt] .hero-inhalt :is(.hero-text > *, .fakten) { transition: none; }
 @media (max-width: 860px) {
+  #studio-interaktiv { --studio-mobilformat: 1 / 1; --studio-bild-x: 86%; }
   .hero-kopie {
+    position: relative;
+    margin-top: calc(-1 * clamp(86px, 24vw, 150px));
     display: grid; grid-template-rows: 1fr;
-    transition: grid-template-rows .65s cubic-bezier(.22, .61, .36, 1);
+    transition: grid-template-rows .65s cubic-bezier(.22, .61, .36, 1), margin-top .65s cubic-bezier(.22, .61, .36, 1);
   }
   .hero-inhalt {
     min-height: 0; overflow: clip;
@@ -179,6 +182,7 @@
   }
   #studio-interaktiv:is([data-fahrt], [data-film]):not([data-textfahrt="aktiv"]) .hero-kopie {
     grid-template-rows: 0fr;
+    margin-top: 0;
   }
   #studio-interaktiv:is([data-fahrt], [data-film]):not([data-textfahrt="aktiv"]) .hero-inhalt {
     padding-block: 0;
