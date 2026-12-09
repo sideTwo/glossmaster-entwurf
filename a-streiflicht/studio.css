@@ -184,6 +184,14 @@
 #studio-interaktiv[data-textfahrt] .hero-inhalt :is(.hero-text > *, .fakten) { transition: none; }
 @media (max-width: 860px) {
   #studio-interaktiv { --studio-mobilformat: 1 / 1; --studio-bild-x: 86%; }
+  .hero-inhalt :is(.hero-text > *, .fakten) {
+    transform: translateY(calc(clamp(78px, 24vw, 136px) * var(--schub)));
+  }
+  .hero-inhalt .fakten { --versatz: .045; }
+  .hero-inhalt .knoepfe { --versatz: .09; }
+  .hero-inhalt .lead { --versatz: .13; }
+  .hero-inhalt .eyebrow { --versatz: .17; }
+  .hero-inhalt h1 { --versatz: .21; }
   .hero-kopie {
     position: relative;
     margin-top: calc(-1 * clamp(86px, 24vw, 150px));
