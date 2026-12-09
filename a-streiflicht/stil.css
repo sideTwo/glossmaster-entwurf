@@ -251,7 +251,10 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--violett-hell); }
 .bewertung-hinweis { margin-top: 24px; color: var(--gedimmt); font-size: 15px; }
 .bewertungen-link { margin-top: 16px; }
 
-.aufbereitung-stimmen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; margin-top: 28px; }
-.aufbereitung-stimmen figure { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--linie); border-radius: 20px; background: var(--flaeche); }
-.aufbereitung-stimmen blockquote { font-size: clamp(19px, 1.65vw, 24px); line-height: 1.4; }
-.aufbereitung-stimmen figcaption { margin-top: 14px; color: var(--gedimmt); font-size: 15px; }
+.google-stimmen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.google-stimmen figure { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--linie); border-radius: 20px; background: var(--flaeche); }
+.google-stimmen blockquote { font-size: clamp(19px, 1.65vw, 24px); line-height: 1.4; }
+.google-stimmen figcaption { margin-top: 14px; color: var(--gedimmt); font-size: 15px; }
+
+@media (max-width: 900px) { .google-stimmen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px) { .google-stimmen { grid-template-columns: minmax(0, 1fr); } }
