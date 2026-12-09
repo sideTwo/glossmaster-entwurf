@@ -13,47 +13,17 @@
   const heroText = hero.querySelector('.hero-inhalt');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 860px)');
-  const links = Array.from(scene.querySelectorAll('[data-studio-film]'));
   const movies = {
-    felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true, textTravel: [.18, 2.35], mobileCrop: [.65, 2.45, 59] },
-    licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true, textTravel: [.3, 2.5], repeatFrom: 88 / 24, mobileCrop: [.9, 3.25, 77] },
-    lack: { title: 'Heckpolitur links', x: .579, y: .437, generated: true, continuous: true, textTravel: [.1, 2.2], repeatFrom: 114 / 24, mobileCrop: [.1, 2.5, 43] },
-    leder: { title: 'Lederaufbereitung', x: .628, y: .522, generated: true, continuous: true, textTravel: [.15, 2.35], mobileCrop: [.65, 3.65, 51] },
-    haube: { title: 'Motorhaube · Außenwäsche', x: .645, y: .60, generated: true, continuous: true, textTravel: [.12, 2.22], mobileCrop: [.4, 2.21, 50] }
+    felge: { title: 'Felgenpflege', generated: true, continuous: true, textTravel: [.18, 2.35], mobileCrop: [.65, 2.45, 59] },
+    licht: { title: 'Scheinwerfer', generated: true, continuous: true, textTravel: [.3, 2.5], repeatFrom: 88 / 24, mobileCrop: [.9, 3.25, 77] },
+    lack: { title: 'Heckpolitur links', generated: true, continuous: true, textTravel: [.1, 2.2], repeatFrom: 114 / 24, mobileCrop: [.1, 2.5, 43] },
+    leder: { title: 'Lederaufbereitung', generated: true, continuous: true, textTravel: [.15, 2.35], mobileCrop: [.65, 3.65, 51] },
+    haube: { title: 'Motorhaube · Außenwäsche', generated: true, continuous: true, textTravel: [.12, 2.22], mobileCrop: [.4, 2.21, 50] }
   };
   let pending;
   let active;
   let movement;
   let travelFrame;
-
-  function positionPins() {
-    if (compact.matches) {
-      for (const link of links) {
-        link.style.removeProperty('left');
-        link.style.removeProperty('top');
-      }
-      return;
-    }
-    const width = scene.clientWidth;
-    const height = scene.clientHeight;
-    const scale = Math.max(width / 3200, height / 1800);
-    const imageWidth = 3200 * scale;
-    const imageHeight = 1800 * scale;
-    const [imageX, imageY] = getComputedStyle(photo).objectPosition.split(' ').map(value => parseFloat(value) / 100);
-    const left = (width - imageWidth) * imageX;
-    const top = (height - imageHeight) * imageY;
-
-    for (const link of links) {
-      const point = movies[link.dataset.studioFilm];
-      const { x, y } = point;
-      link.style.left = `${Math.max(24, Math.min(width - 24, left + x * imageWidth))}px`;
-      link.style.top = `${Math.max(24, Math.min(height - 24, top + y * imageHeight))}px`;
-    }
-  }
-  positionPins();
-  compact.addEventListener('change', positionPins);
-  if ('ResizeObserver' in window) new ResizeObserver(positionPins).observe(scene);
-  else window.addEventListener('resize', positionPins);
 
   function updatePlaybackButton() {
     play.textContent = video.paused || video.ended ? 'Abspielen' : 'Pause';
