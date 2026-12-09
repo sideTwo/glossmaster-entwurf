@@ -9,9 +9,26 @@
 .hero-inhalt { pointer-events: none; transition: opacity .5s ease; }
 .hero-inhalt a { pointer-events: auto; }
 .hero-foto .ki-marke { top: 16px; right: 16px; z-index: 2; }
+.hero-waben-anschluss {
+  display: none;
+  position: absolute;
+  left: var(--studio-led-x);
+  top: var(--studio-led-y);
+  width: var(--studio-led-laenge);
+  height: 2px;
+  margin-top: -1px;
+  background: #eeedf4;
+  box-shadow: 0 0 4px #eeedf48c;
+  border-radius: 2px;
+  transform-origin: left center;
+  transform: rotate(var(--studio-led-winkel));
+  z-index: 3;
+  pointer-events: none;
+}
+#studio-interaktiv[data-lichtanschluss] .hero-waben-anschluss { display: block; }
 .hero-punkte {
-  --wabe-breite: clamp(90px, 8vw, 128px);
-  --wabe-hoehe: clamp(44px, 3.9vw, 61px);
+  --wabe-breite: var(--studio-wabe-breite, clamp(90px, 8vw, 128px));
+  --wabe-hoehe: var(--studio-wabe-hoehe, clamp(44px, 3.9vw, 61px));
   position: absolute;
   top: var(--studio-decke-y, 8%);
   left: var(--studio-decke-x, 67%);
@@ -162,8 +179,8 @@
 }
 @media (max-width: 860px) {
   .hero-punkte {
-    --wabe-breite: clamp(66px, 19.8vw, 85px);
-    --wabe-hoehe: 44px;
+    --wabe-breite: var(--studio-wabe-breite, clamp(66px, 19.8vw, 85px));
+    --wabe-hoehe: var(--studio-wabe-hoehe, 44px);
     left: var(--studio-decke-x, 55%);
   }
   .hero-punkte-titel { display: none; }
@@ -221,7 +238,7 @@
 }
 .hero-kino-meldung:empty { display: none; }
 .hero-punkte { transition: opacity .32s ease; }
-#studio-interaktiv:is([data-start], [data-fahrt], [data-film]) .hero-punkte { opacity: 0; }
+#studio-interaktiv:is([data-start], [data-fahrt], [data-film]) :is(.hero-punkte, .hero-waben-anschluss) { opacity: 0; }
 #studio-interaktiv:is([data-start], [data-fahrt], [data-film]) .studio-punkt { pointer-events: none; }
 @media (max-width: 860px) {
   .hero-kino { bottom: auto; width: 100%; aspect-ratio: var(--studio-mobilformat); }

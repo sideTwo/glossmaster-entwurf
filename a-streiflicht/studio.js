@@ -33,12 +33,31 @@
     const imageWidth = frameWidth * scale;
     const imageHeight = frameHeight * scale;
     const [imageX, imageY] = getComputedStyle(photo).objectPosition.split(' ').map(value => parseFloat(value) / 100);
-    const anchorX = (width - imageWidth) * imageX + imageWidth * .665;
-    const anchorY = (height - imageHeight) * imageY + imageHeight * .111;
-    const panelWidth = scene.querySelector('.hero-punkte').offsetWidth;
-    const minX = panelWidth / 2 + 12;
-    hero.style.setProperty('--studio-decke-x', Math.max(minX, Math.min(width - minX, anchorX)) + 'px');
-    hero.style.setProperty('--studio-decke-y', Math.max(12, anchorY) + 'px');
+    const left = (width - imageWidth) * imageX;
+    const top = (height - imageHeight) * imageY;
+
+    // Junction of the two lower LED segments in the 3200 × 1800 poster.
+    const junctionX = left + imageWidth * (2136 / 3200);
+    const junctionY = top + imageHeight * (208 / 1800);
+    const cellWidth = Math.max(66, Math.min(140, imageWidth * .085));
+    const cellHeight = Math.max(44, Math.min(66, imageHeight * .074));
+    const centreOffset = (72 / 136 - .5) * cellWidth;
+    const minCentre = cellWidth * 1.5 + 12;
+    const centreX = Math.max(minCentre, Math.min(width - minCentre, junctionX + cellHeight * .14 - centreOffset));
+    const panelTop = Math.max(14, junctionY + cellHeight * .32);
+    const dx = centreX + centreOffset - junctionX;
+    const dy = panelTop + cellHeight * (2 / 62) - junctionY;
+    const junctionVisible = junctionX > 0 && junctionX < width && junctionY >= 0 && junctionY < height;
+
+    hero.style.setProperty('--studio-wabe-breite', cellWidth + 'px');
+    hero.style.setProperty('--studio-wabe-hoehe', cellHeight + 'px');
+    hero.style.setProperty('--studio-decke-x', centreX + 'px');
+    hero.style.setProperty('--studio-decke-y', panelTop + 'px');
+    hero.style.setProperty('--studio-led-x', junctionX + 'px');
+    hero.style.setProperty('--studio-led-y', junctionY + 'px');
+    hero.style.setProperty('--studio-led-laenge', Math.hypot(dx, dy) + 'px');
+    hero.style.setProperty('--studio-led-winkel', Math.atan2(dy, dx) + 'rad');
+    hero.toggleAttribute('data-lichtanschluss', junctionVisible);
   }
 
   positionCeilingLights();
