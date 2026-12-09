@@ -71,9 +71,15 @@
   .vn-unter { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 16px; font-size: 15px; color: var(--gedimmt); }
 
   /* ---------- Leistungen als Mosaik ---------- */
-  .leist-kopf { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: end; margin-bottom: 48px; }
-  .leist-kopf h2 { margin-bottom: 0; }
-  .leist-kopf .lead { margin-bottom: 14px; }
+  .leist-kopf { margin-bottom: 48px; }
+  .leist-kopf h2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(24px, 4vw, 64px);
+    margin-bottom: 26px;
+  }
+  .leist-kopf .lead { max-width: 52ch; margin-bottom: 14px; }
   .mosaik { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(240px, 20vw, 330px); gap: 14px; }
   .kachel { position: relative; border-radius: 18px; overflow: hidden; text-decoration: none; background: var(--flaeche); display: flex; align-items: flex-end; }
   .kachel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
@@ -149,7 +155,8 @@
     .hero .lead { margin-bottom: 20px; }
     .hero-text { max-width: none; display: flex; flex-direction: column; }
     .fakten { grid-template-columns: 1fr 1fr; gap: 18px 20px; margin-top: 32px; }
-    .leist-kopf, .aca, .stimmen { grid-template-columns: minmax(0, 1fr); }
+    .leist-kopf h2 { display: block; margin-bottom: 20px; }
+    .aca, .stimmen { grid-template-columns: minmax(0, 1fr); }
     .siegel-bild { position: relative; width: 100%; height: 50vh; min-height: 300px; }
     .siegel-bild::after { background: linear-gradient(0deg, var(--grund) 0%, rgba(14,15,20,0) 50%); }
     .siegel .huelle { grid-template-columns: minmax(0, 1fr); }
@@ -278,14 +285,10 @@
   <section class="abschnitt" aria-labelledby="t-auf">
     <div class="huelle">
       <div class="leist-kopf">
-        <div>
-          <p class="eyebrow">Aufbereitung</p>
-          <h2 id="t-auf">Autoaufbereitung in Aalen – <em>meine Leistungen</em></h2>
-        </div>
-        <div>
-          <p class="lead">Ab-Preise für Fahrzeuge bis Golf-Größe. Den Endpreis nenne ich dir nach der Besichtigung.</p>
-          <a class="pfeil" href="preisliste/">Komplette Preisliste</a>
-        </div>
+        <p class="eyebrow">Aufbereitung</p>
+        <h2 id="t-auf"><span>Autoauf&shy;bereitung in&nbsp;Aalen&nbsp;–</span> <em>meine Leistungen</em></h2>
+        <p class="lead">Ab-Preise für Fahrzeuge bis Golf-Größe. Den Endpreis nenne ich dir nach der Besichtigung.</p>
+        <a class="pfeil" href="preisliste/">Komplette Preisliste</a>
       </div>
       <div class="mosaik">
         <a class="kachel gross streif" href="preisliste/#polieren">
