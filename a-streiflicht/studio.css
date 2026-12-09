@@ -10,11 +10,12 @@
 .hero-inhalt a { pointer-events: auto; }
 .hero-foto .ki-marke { top: 16px; right: 16px; z-index: 2; }
 .hero-punkte {
-  --wabe-breite: 68px;
-  --wabe-hoehe: 74px;
+  --wabe-breite: clamp(90px, 8vw, 128px);
+  --wabe-hoehe: clamp(44px, 3.9vw, 61px);
   position: absolute;
-  top: clamp(42px, 5vw, 78px);
-  right: max(var(--rand), calc((100% - var(--breite)) / 2 + var(--rand)));
+  top: var(--studio-decke-y, 8%);
+  left: var(--studio-decke-x, 67%);
+  translate: -50% 0;
   z-index: 3;
   display: grid;
   grid-template-columns: repeat(6, calc(var(--wabe-breite) / 2));
@@ -61,16 +62,16 @@
   pointer-events: none;
 }
 .studio-wabe-kontur {
-  fill: #14171cda;
-  stroke: #ded8ca;
-  stroke-opacity: .86;
+  fill: #181b22b8;
+  stroke: #efeff4;
+  stroke-opacity: .9;
   stroke-width: 1.5;
   stroke-linejoin: round;
   transition: fill .18s ease, stroke .18s ease, stroke-opacity .18s ease;
 }
 .studio-wabe-licht {
   fill: none;
-  stroke: #ffe3b7;
+  stroke: #fff3df;
   stroke-width: 1.8;
   stroke-linejoin: round;
   opacity: 0;
@@ -161,10 +162,9 @@
 }
 @media (max-width: 860px) {
   .hero-punkte {
-    --wabe-breite: 52px;
-    --wabe-hoehe: 56px;
-    inset: clamp(29px, 8.5vw, 55px) 50% auto auto;
-    translate: 50% 0;
+    --wabe-breite: clamp(66px, 19.8vw, 85px);
+    --wabe-hoehe: 44px;
+    left: var(--studio-decke-x, 55%);
   }
   .hero-punkte-titel { display: none; }
   .studio-punkt { gap: 4px; }

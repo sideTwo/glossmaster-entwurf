@@ -25,6 +25,27 @@
   let movement;
   let travelFrame;
 
+  function positionCeilingLights() {
+    const { clientWidth: width, clientHeight: height } = scene;
+    const frameWidth = photo.naturalWidth || 3200;
+    const frameHeight = photo.naturalHeight || 1800;
+    const scale = Math.max(width / frameWidth, height / frameHeight);
+    const imageWidth = frameWidth * scale;
+    const imageHeight = frameHeight * scale;
+    const [imageX, imageY] = getComputedStyle(photo).objectPosition.split(' ').map(value => parseFloat(value) / 100);
+    const anchorX = (width - imageWidth) * imageX + imageWidth * .665;
+    const anchorY = (height - imageHeight) * imageY + imageHeight * .111;
+    const panelWidth = scene.querySelector('.hero-punkte').offsetWidth;
+    const minX = panelWidth / 2 + 12;
+    hero.style.setProperty('--studio-decke-x', Math.max(minX, Math.min(width - minX, anchorX)) + 'px');
+    hero.style.setProperty('--studio-decke-y', Math.max(12, anchorY) + 'px');
+  }
+
+  positionCeilingLights();
+  photo.addEventListener('load', positionCeilingLights);
+  if ('ResizeObserver' in window) new ResizeObserver(positionCeilingLights).observe(scene);
+  else window.addEventListener('resize', positionCeilingLights);
+
   function updatePlaybackButton() {
     play.textContent = video.paused || video.ended ? 'Abspielen' : 'Pause';
     play.setAttribute('aria-label', video.paused || video.ended ? 'Film abspielen' : 'Film pausieren');
