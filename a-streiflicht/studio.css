@@ -10,44 +10,79 @@
 .hero-inhalt a { pointer-events: auto; }
 .hero-foto .ki-marke { top: 16px; right: 16px; z-index: 2; }
 .hero-punkte {
+  --wabe-breite: 68px;
+  --wabe-hoehe: 74px;
   position: absolute;
-  top: clamp(52px, 6vw, 100px);
+  top: clamp(42px, 5vw, 78px);
   right: max(var(--rand), calc((100% - var(--breite)) / 2 + var(--rand)));
   z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px;
-  border: 1px solid #d2cbc449;
-  border-radius: 999px;
-  background: #14171cde;
+  display: grid;
+  grid-template-columns: repeat(6, calc(var(--wabe-breite) / 2));
+  grid-template-rows: repeat(2, calc(var(--wabe-hoehe) * .75));
+  padding-bottom: calc(var(--wabe-hoehe) / 4);
   pointer-events: none;
 }
 .hero-punkte-titel {
-  margin-inline: 12px 9px;
+  position: absolute;
+  top: calc(100% + 10px);
+  width: 100%;
   color: #e2ddd3;
+  text-shadow: 0 1px 5px #101114;
   font-size: 13px;
   font-weight: 650;
-  white-space: nowrap;
+  text-align: center;
 }
 .studio-punkt {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  width: 58px;
-  flex: none;
-  height: 46px;
-  border: 1px solid #d2cbc449;
-  border-radius: 999px;
-  background: #14171cdb;
-  color: #e2ddd3;
+  gap: 5px;
+  width: var(--wabe-breite);
+  height: var(--wabe-hoehe);
+  color: #eee8dc;
   text-decoration: none;
   pointer-events: auto;
-  box-shadow: 0 2px 6px #080a0c60;
-  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+  transition: color .18s ease, transform .18s ease;
 }
+.studio-punkt-felge { grid-area: 1 / 1 / auto / span 2; }
+.studio-punkt-lack { grid-area: 1 / 3 / auto / span 2; }
+.studio-punkt-licht { grid-area: 1 / 5 / auto / span 2; }
+.studio-punkt-leder { grid-area: 2 / 2 / auto / span 2; }
+.studio-punkt-haube { grid-area: 2 / 4 / auto / span 2; }
+.studio-wabe {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.studio-wabe-kontur {
+  fill: #14171cda;
+  stroke: #ded8ca;
+  stroke-opacity: .86;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: fill .18s ease, stroke .18s ease, stroke-opacity .18s ease;
+}
+.studio-wabe-licht {
+  fill: none;
+  stroke: #ffe3b7;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform-origin: center;
+}
+.studio-punkt:is(:hover, :focus-visible) .studio-wabe-kontur {
+  fill: #303037f2;
+  stroke: #ffdfb0;
+  stroke-opacity: 1;
+}
+.studio-punkt:focus-visible { outline: none; }
+.studio-punkt:focus-visible .studio-wabe-kontur { stroke-width: 3; }
 .studio-icon {
   width: 25px;
   height: 25px;
@@ -78,15 +113,14 @@
 }
 .studio-punkt:is(:hover, :focus-visible) {
   z-index: 1;
-  background: #303037f2;
-  border-color: #b0a694;
+
+
 }
 .studio-punkt:is(:hover, :focus-visible) .studio-punkt-play::after {
   color: #f0ddbd;
   transform: translateX(2px);
 }
-.studio-punkt:active { background: #3b3940; transform: scale(.95); }
-.studio-punkt:focus-visible { outline: 2px solid #e2ddd3; outline-offset: 3px; }
+.studio-punkt:active { transform: scale(.95); }
 
 @keyframes studio-play-hinweis {
   0%, 100% { transform: translateX(0); }
@@ -95,7 +129,7 @@
 @keyframes studio-punkt-hinweis {
   0% { opacity: 0; transform: scale(1); }
   28% { opacity: .8; }
-  100% { opacity: 0; transform: scale(1.25, 1.28); }
+  100% { opacity: 0; transform: scale(1.13); }
 }
 @keyframes studio-motiv-hinweis {
   0%, 100% { transform: none; }
@@ -111,14 +145,7 @@
   .studio-punkt-licht { --hinweis-zeit: .84s; --studio-motiv-bewegung: scale(1.22); }
   .studio-punkt-leder { --hinweis-zeit: 1.06s; --studio-motiv-bewegung: rotate(-8deg); }
   .studio-punkt-haube { --hinweis-zeit: 1.28s; --studio-motiv-bewegung: translateX(2px) rotate(-7deg); }
-  .studio-punkt::before {
-    content: "";
-    position: absolute;
-    inset: -2px;
-    border: 1px solid #d3b991;
-    border-radius: inherit;
-    opacity: 0;
-    pointer-events: none;
+  .studio-wabe-licht {
     animation: studio-punkt-hinweis .72s ease-out var(--hinweis-zeit);
   }
   .studio-icon {
@@ -134,19 +161,19 @@
 }
 @media (max-width: 860px) {
   .hero-punkte {
-    inset: clamp(36px, 11vw, 60px) 50% auto auto;
+    --wabe-breite: 52px;
+    --wabe-hoehe: 56px;
+    inset: clamp(29px, 8.5vw, 55px) 50% auto auto;
     translate: 50% 0;
-    gap: clamp(4px, 1.5vw, 8px);
-    padding: 5px;
   }
   .hero-punkte-titel { display: none; }
-  .studio-punkt { width: 48px; height: 44px; gap: 4px; }
+  .studio-punkt { gap: 4px; }
   .studio-icon { width: 21px; height: 21px; }
   .studio-punkt-play { width: 10px; height: 15px; }
   .studio-punkt-play::after { margin-left: 3px; border-left-width: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio-punkt, .studio-punkt-play::after { transition: none; }
+  .studio-punkt, .studio-punkt-play::after, .studio-wabe-kontur { transition: none; }
   .studio-punkt:active { transform: none; }
   .studio-punkt:is(:hover, :focus-visible) .studio-punkt-play::after { transform: none; }
 }
