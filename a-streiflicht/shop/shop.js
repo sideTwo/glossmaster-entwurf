@@ -19,6 +19,7 @@
   const preisVon = (p, v) => p.art === 'kurs' ? p.preis : (p.varianten.find(x => x.id === v) || p.varianten[0]).preis;
   const ab = p => p.art === 'kurs' ? euro(p.preis) : 'ab ' + euro(Math.min(...p.varianten.map(v => v.preis)));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const buchungsart = p => esc(p.buchungsart || 'Schulung');
 
   function zaehler() {
     const n = korb.lesen().reduce((s, x) => s + x.menge, 0);
@@ -122,7 +123,7 @@
     liste.innerHTML = s.k.map((x, i) => { const p = finde(x.id); const v = p.art === 'pad' ? p.varianten.find(y => y.id === x.variante) : null; return `
       <div class="position">
         <img src="${W}${p.bild}" alt="" class="${p.art === 'pad' ? 'hell' : ''}" />
-        <div class="pos-text"><b>${esc(p.name)}</b><span>${v ? esc(v.name) + ' · ' : (p.art === 'kurs' ? 'Schulung · ' : '')}${euro(preisVon(p, x.variante))}</span></div>
+        <div class="pos-text"><b>${esc(p.name)}</b><span>${v ? esc(v.name) + ' · ' : (p.art === 'kurs' ? buchungsart(p) + ' · ' : '')}${euro(preisVon(p, x.variante))}</span></div>
         <div class="menge"><button type="button" data-pos-minus="${i}" aria-label="weniger">−</button><input type="number" min="1" value="${x.menge}" aria-label="Menge" readonly /><button type="button" data-pos-plus="${i}" aria-label="mehr">+</button></div>
         <b class="pos-summe">${euro(preisVon(p, x.variante) * x.menge)}</b>
         <button type="button" class="entfernen" data-pos-weg="${i}" aria-label="Entfernen">×</button>
@@ -141,7 +142,7 @@
     if (!s.k.length) korb.schreiben([{ id: 'hard-cut-125', variante: '3-pad-set', menge: 1 }]); // Beispiel, damit die Kasse etwas zeigt
     const t = summen();
     uebersicht.innerHTML = t.k.map(x => { const p = finde(x.id); const v = p.art === 'pad' ? p.varianten.find(y => y.id === x.variante) : null;
-      return `<div class="summe"><span>${x.menge} × ${esc(p.name)}${v ? ' (' + esc(v.name) + ')' : (p.art === 'kurs' ? ' (Schulung)' : '')}</span><b>${euro(preisVon(p, x.variante) * x.menge)}</b></div>`; }).join('') + summenHtml(t);
+      return `<div class="summe"><span>${x.menge} × ${esc(p.name)}${v ? ' (' + esc(v.name) + ')' : (p.art === 'kurs' ? ' (' + buchungsart(p) + ')' : '')}</span><b>${euro(preisVon(p, x.variante) * x.menge)}</b></div>`; }).join('') + summenHtml(t);
     const f = document.querySelector('[data-kasse]');
     f.addEventListener('submit', e => { e.preventDefault(); document.querySelector('[data-kasse-hinweis]').hidden = false; });
   }
