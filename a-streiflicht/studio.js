@@ -3,6 +3,13 @@
   if (!hero) return;
   const scene = hero.querySelector('.hero-foto');
   const photo = scene.querySelector('img');
+  const lightLines = scene.querySelectorAll('.hero-waben-anschluss line');
+  // Coordinates on the 3200 × 1800 poster and in the matching button's 136 × 62 outline.
+  const lightConnections = [
+    { source: [1630, 149], column: 0, vertex: [72, 2] },
+    { source: [1986, 172], column: 1, vertex: [72, 2] },
+    { source: [2434, 154], column: 2, vertex: [8, 17] }
+  ];
   const cinema = hero.querySelector('#studio-film');
   const video = cinema.querySelector('video');
   const title = cinema.querySelector('#studio-film-titel');
@@ -45,19 +52,24 @@
     const minCentre = cellWidth * 1.5 + 12;
     const centreX = Math.max(minCentre, Math.min(width - minCentre, junctionX + cellHeight * .14 - centreOffset));
     const panelTop = Math.max(14, junctionY + cellHeight * .32);
-    const dx = centreX + centreOffset - junctionX;
-    const dy = panelTop + cellHeight * (2 / 62) - junctionY;
-    const junctionVisible = junctionX > 0 && junctionX < width && junctionY >= 0 && junctionY < height;
 
     hero.style.setProperty('--studio-wabe-breite', cellWidth + 'px');
     hero.style.setProperty('--studio-wabe-hoehe', cellHeight + 'px');
     hero.style.setProperty('--studio-decke-x', centreX + 'px');
     hero.style.setProperty('--studio-decke-y', panelTop + 'px');
-    hero.style.setProperty('--studio-led-x', junctionX + 'px');
-    hero.style.setProperty('--studio-led-y', junctionY + 'px');
-    hero.style.setProperty('--studio-led-laenge', Math.hypot(dx, dy) + 'px');
-    hero.style.setProperty('--studio-led-winkel', Math.atan2(dy, dx) + 'rad');
-    hero.toggleAttribute('data-lichtanschluss', junctionVisible);
+
+    lightConnections.forEach(({ source, column, vertex }, index) => {
+      const line = lightLines[index];
+      const x = left + imageWidth * (source[0] / 3200);
+      const y = top + imageHeight * (source[1] / 1800);
+      const targetX = centreX + cellWidth * (column - 1.5 + vertex[0] / 136);
+      const targetY = panelTop + cellHeight * (vertex[1] / 62);
+      line.setAttribute('x1', x);
+      line.setAttribute('y1', y);
+      line.setAttribute('x2', targetX);
+      line.setAttribute('y2', targetY);
+      line.toggleAttribute('data-sichtbar', x >= 0 && x < width && y >= 0 && y < targetY);
+    });
   }
 
   positionCeilingLights();
