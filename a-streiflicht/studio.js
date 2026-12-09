@@ -15,16 +15,16 @@
   const compact = matchMedia('(max-width: 860px)');
   const links = Array.from(scene.querySelectorAll('[data-studio-film]'));
   const movies = {
-    felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true, textTravel: [.18, 2.35] },
-    licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true, textTravel: [.3, 2.5], repeatFrom: 88 / 24 },
-    lack: { title: 'Heckpolitur links', x: .579, y: .437, compact: [.54, .41], generated: true, continuous: true, textTravel: [.1, 2.2], repeatFrom: 114 / 24 },
-    leder: { title: 'Lederaufbereitung', x: .628, y: .522, compact: [.70, .49], generated: true, continuous: true, textTravel: [.15, 2.35] },
-    haube: { title: 'Motorhaube · Außenwäsche', x: .645, y: .60, compact: [.69, .67], generated: true, continuous: true, textTravel: [.12, 2.22] }
+    felge: { title: 'Felgenpflege', x: .46, y: .75, generated: true, continuous: true, textTravel: [.18, 2.35], mobileCrop: [.65, 2.45, 59] },
+    licht: { title: 'Scheinwerfer', x: .565, y: .67, generated: true, continuous: true, textTravel: [.3, 2.5], repeatFrom: 88 / 24, mobileCrop: [.9, 3.25, 77] },
+    lack: { title: 'Heckpolitur links', x: .579, y: .437, compact: [.54, .41], generated: true, continuous: true, textTravel: [.1, 2.2], repeatFrom: 114 / 24, mobileCrop: [.1, 2.5, 43] },
+    leder: { title: 'Lederaufbereitung', x: .628, y: .522, compact: [.70, .49], generated: true, continuous: true, textTravel: [.15, 2.35], mobileCrop: [.65, 3.65, 51] },
+    haube: { title: 'Motorhaube · Außenwäsche', x: .645, y: .60, compact: [.69, .67], generated: true, continuous: true, textTravel: [.12, 2.22], mobileCrop: [.4, 2.21, 50] }
   };
   let pending;
   let active;
   let movement;
-  let textFrame;
+  let travelFrame;
 
   function positionPins() {
     const width = scene.clientWidth;
@@ -52,15 +52,34 @@
     play.setAttribute('aria-label', video.paused || video.ended ? 'Film abspielen' : 'Film pausieren');
   }
 
-  function syncTravelText() {
-    cancelAnimationFrame(textFrame);
-    const travel = active && movies[active.dataset.studioFilm].textTravel;
-    if (!travel || !hero.dataset.textfahrt) return;
-    const [start, end] = travel;
-    const progress = Math.max(0, Math.min(1, (video.currentTime - start) / (end - start)));
-    hero.style.setProperty('--textfahrt', progress);
-    hero.dataset.textfahrt = progress < 1 ? 'aktiv' : 'fertig';
-    if (progress < 1 && !video.paused) textFrame = requestAnimationFrame(syncTravelText);
+  function travelProgress(start, end) {
+    return Math.max(0, Math.min(1, (video.currentTime - start) / (end - start)));
+  }
+
+  function syncTravel() {
+    cancelAnimationFrame(travelFrame);
+    if (!active) return;
+
+    const movie = movies[active.dataset.studioFilm];
+    let stillTravelling = false;
+    if (movie.textTravel && hero.dataset.textfahrt) {
+      const progress = travelProgress(...movie.textTravel);
+      hero.style.setProperty('--textfahrt', progress);
+      hero.dataset.textfahrt = progress < 1 ? 'aktiv' : 'fertig';
+      stillTravelling = progress < 1;
+    }
+
+    if (compact.matches && movie.mobileCrop) {
+      const [start, end] = movie.mobileCrop;
+      const progress = motion.matches ? 1 : travelProgress(start, end);
+      const eased = progress * progress * (3 - 2 * progress);
+      video.style.setProperty('--studio-film-fortschritt', eased);
+      stillTravelling ||= progress < 1;
+    }
+
+    if (stillTravelling && !video.paused && !video.ended) {
+      travelFrame = requestAnimationFrame(syncTravel);
+    }
   }
 
   function restore() {
@@ -73,7 +92,9 @@
     delete hero.dataset.film;
     delete hero.dataset.textfahrt;
     hero.style.removeProperty('--textfahrt');
-    cancelAnimationFrame(textFrame);
+    cancelAnimationFrame(travelFrame);
+    video.style.removeProperty('--studio-film-fortschritt');
+    video.style.removeProperty('--studio-film-ziel');
     cinema.hidden = true;
     scene.inert = false;
     heroText.inert = false;
@@ -94,8 +115,9 @@
     hero.dataset.film = link.dataset.studioFilm;
     if (movie.textTravel && !motion.matches && !video.paused) {
       hero.dataset.textfahrt = 'aktiv';
-      syncTravelText();
     }
+    if (movie.mobileCrop) video.style.setProperty('--studio-film-ziel', movie.mobileCrop[2] + '%');
+    syncTravel();
     if (!motion.matches && typeof cinema.animate === 'function') {
       cinema.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration: 480,
@@ -166,7 +188,9 @@
     else video.pause();
   });
   for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, updatePlaybackButton);
-  for (const event of ['playing', 'pause', 'seeked', 'ended']) video.addEventListener(event, syncTravelText);
+  for (const event of ['playing', 'pause', 'seeked', 'ended']) video.addEventListener(event, syncTravel);
+  compact.addEventListener('change', syncTravel);
+  motion.addEventListener('change', syncTravel);
   video.addEventListener('ended', () => {
     const movie = active && movies[active.dataset.studioFilm];
     if (movie?.repeatFrom === undefined || motion.matches) return;

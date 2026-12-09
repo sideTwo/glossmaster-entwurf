@@ -141,6 +141,9 @@
 #studio-interaktiv:is([data-start], [data-fahrt], [data-film]) .studio-punkt { pointer-events: none; }
 @media (max-width: 860px) {
   .hero-kino { bottom: auto; width: 100%; aspect-ratio: var(--studio-mobilformat); }
+  .hero-kino video:not([data-detail]) {
+    object-position: calc(var(--studio-bild-x) + (var(--studio-film-ziel, var(--studio-bild-x)) - var(--studio-bild-x)) * var(--studio-film-fortschritt, 0)) var(--studio-bild-y);
+  }
   .hero-kino::after { background: linear-gradient(0deg, var(--grund) 0%, #0e0f143d 10%, transparent 28%); }
   .hero-kino-leiste { padding-top: 8px; }
   .hero-kino-leiste button { padding-inline: 8px; font-size: 13px; }
