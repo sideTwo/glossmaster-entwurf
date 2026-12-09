@@ -51,6 +51,9 @@
     background: linear-gradient(180deg, rgba(22,23,31,.3) 0%, rgba(22,23,31,.55) 40%, rgba(22,23,31,.93) 100%); }
   .kurs:has(.kurs-video) :is(h3, .dauer, .haken) { text-shadow: 0 1px 12px rgba(0,0,0,.7); }
   .kurs.laeuft .kurs-video { opacity: .95; transform: scale(1); }
+  .kurs-glas .kurs-video { object-position: 70% 37%; }
+  .kurs-glas.laeuft .kurs-video { opacity: .7; }
+  .kurs-glas p { text-shadow: 0 1px 5px #101116; }
   .kurs .kurs-video.ki-clip { opacity: 0; }
   .kurs.spielt .kurs-video.ki-clip { opacity: .95; }
   .kurs.gross { grid-column: span 2; background: linear-gradient(140deg, #2a1734, var(--flaeche) 60%); border-color: rgba(211,155,234,.4); }
@@ -248,6 +251,7 @@
           <div class="fuss-zeile"><span class="preis">459 €</span><a class="knopf rand" href="https://glossmaster.de/product/scheinwerfer-aufbereitung-schulung/">Buchen</a></div>
         </article>
         <article class="kurs kurs-glas" id="glaspolitur">
+          <video class="kurs-video" data-loop="karte" data-src="../../assets/video/glaspolitur-4x3.mp4" poster="../../assets/video/glaspolitur-4x3.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
           <span class="dauer">1:1-Schulung</span>
           <h3>Glaspolitur Schulung – Kratzer aus Autoscheiben entfernen</h3>
           <p>Lerne in meiner persönlichen 1:1-Schulung, wie du Kratzer auf Front-, Heck- und Seitenscheiben fachgerecht beurteilst, Glas schleifst und polierst und welche Werkzeuge und Techniken dafür geeignet sind. Auch die Grenzen der Glasbearbeitung und die Vermeidung optischer Verzerrungen sind wichtige Bestandteile.</p>
