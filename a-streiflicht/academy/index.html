@@ -47,13 +47,13 @@
   /* Kurs-Video im Hintergrund der Karte: Standbild gedimmt, beim Abspielen heller */
   .kurs { position: relative; isolation: isolate; overflow: hidden; }
   .kurs-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .35; transform: scale(1.05); transition: opacity .6s ease, transform 1.4s ease; }
-  .kurs:has(.kurs-video)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  .kurs:has(> .kurs-video)::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(180deg, rgba(22,23,31,.3) 0%, rgba(22,23,31,.55) 40%, rgba(22,23,31,.93) 100%); }
-  .kurs:has(.kurs-video) :is(h3, .dauer, .haken) { text-shadow: 0 1px 12px rgba(0,0,0,.7); }
+  .kurs:has(> .kurs-video) :is(h3, .dauer, .haken) { text-shadow: 0 1px 12px rgba(0,0,0,.7); }
   .kurs.laeuft .kurs-video { opacity: .95; transform: scale(1); }
-  .kurs-glas .kurs-video { object-position: 70% 37%; }
-  .kurs-glas.laeuft .kurs-video { opacity: .7; }
-  .kurs-glas p { text-shadow: 0 1px 5px #101116; }
+  .kurs-glas-medien { position: relative; width: 100%; max-width: 368px; aspect-ratio: 4 / 3; align-self: center; border-radius: 12px; overflow: hidden; }
+  .kurs-glas .kurs-video { opacity: 1; transform: none; }
+  .kurs-glas.laeuft .kurs-video { opacity: 1; }
   .kurs .kurs-video.ki-clip { opacity: 0; }
   .kurs.spielt .kurs-video.ki-clip { opacity: .95; }
   .kurs.gross { grid-column: span 2; background: linear-gradient(140deg, #2a1734, var(--flaeche) 60%); border-color: rgba(211,155,234,.4); }
@@ -64,7 +64,9 @@
   .coaching { grid-column: span 2;
     background: linear-gradient(120deg, rgba(176,75,214,.22), rgba(22,23,31,.6) 55%), var(--flaeche); border-color: rgba(211,155,234,.45); }
   @media (min-width: 1081px) {
-    .kurse .kurs-glas { grid-column: span 2; }
+    .kurse .kurs-glas { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-content: start; }
+    .kurs-glas-medien { grid-column: 2; grid-row: 1 / span 3; justify-self: end; }
+    .kurs-glas .fuss-zeile { grid-column: 1 / -1; }
     .kurse .coaching { grid-column: 1 / -1; }
   }
   .coaching .kurs-video { object-position: center 18%; }
@@ -251,7 +253,9 @@
           <div class="fuss-zeile"><span class="preis">459 €</span><a class="knopf rand" href="https://glossmaster.de/product/scheinwerfer-aufbereitung-schulung/">Buchen</a></div>
         </article>
         <article class="kurs kurs-glas" id="glaspolitur">
-          <video class="kurs-video" data-loop="karte" data-src="../../assets/video/glaspolitur-4x3.mp4" poster="../../assets/video/glaspolitur-4x3.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <div class="kurs-glas-medien">
+            <video class="kurs-video" data-loop="karte" data-src="../../assets/video/glaspolitur-4x3.mp4?v=2" poster="../../assets/video/glaspolitur-4x3.jpg?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </div>
           <span class="dauer">1:1-Schulung</span>
           <h3>Glaspolitur Schulung – Kratzer aus Autoscheiben entfernen</h3>
           <p>Lerne in meiner persönlichen 1:1-Schulung, wie du Kratzer auf Front-, Heck- und Seitenscheiben fachgerecht beurteilst, Glas schleifst und polierst und welche Werkzeuge und Techniken dafür geeignet sind. Auch die Grenzen der Glasbearbeitung und die Vermeidung optischer Verzerrungen sind wichtige Bestandteile.</p>
