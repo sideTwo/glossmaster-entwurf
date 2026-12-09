@@ -70,6 +70,17 @@
 .studio-punkt-licht { grid-area: 1 / 5 / auto / span 2; }
 .studio-punkt-leder { grid-area: 2 / 2 / auto / span 2; }
 .studio-punkt-haube { grid-area: 2 / 4 / auto / span 2; }
+@media (width > 860px) {
+  .hero-punkte:not([data-angedockt]) {
+    grid-template-columns: repeat(5, calc(var(--wabe-breite) / 2));
+    grid-template-rows: repeat(3, calc(var(--wabe-hoehe) * .75));
+  }
+  .hero-punkte:not([data-angedockt]) .studio-punkt-licht { grid-area: 1 / 2 / auto / span 2; }
+  .hero-punkte:not([data-angedockt]) .studio-punkt-felge { grid-area: 2 / 1 / auto / span 2; }
+  .hero-punkte:not([data-angedockt]) .studio-punkt-lack { grid-area: 2 / 3 / auto / span 2; }
+  .hero-punkte:not([data-angedockt]) .studio-punkt-leder { grid-area: 3 / 2 / auto / span 2; }
+  .hero-punkte:not([data-angedockt]) .studio-punkt-haube { grid-area: 3 / 4 / auto / span 2; }
+}
 .studio-wabe {
   position: absolute;
   inset: 0;

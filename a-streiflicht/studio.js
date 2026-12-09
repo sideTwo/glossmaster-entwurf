@@ -84,13 +84,13 @@
 
     // On wide crops, anchor the controls in the gap between the windshield and Marcello.
     const cellWidth = Math.max(66, Math.min(compact.matches ? 140 : 100, imageWidth * .085));
-    const cellHeight = Math.max(44, Math.min(compact.matches ? 66 : 60, imageHeight * .074));
+    const cellHeight = Math.max(44, Math.min(compact.matches ? 66 : 52, imageHeight * .074));
     const minCentre = cellWidth * 1.5 + 12;
-    const anchorX = compact.matches ? 2136 : 2320;
+    const anchorX = compact.matches ? 2136 : 2350;
     const centreX = Math.max(minCentre, Math.min(width - minCentre, left + anchorX * scale));
     const panelTop = compact.matches
       ? Math.max(14, top + 208 * scale + cellHeight * .32)
-      : Math.max(14, top + 860 * scale - cellHeight * 1.75 - 44);
+      : Math.max(14, top + 975 * scale - cellHeight * 2.5 - 44);
 
     hero.style.setProperty('--studio-wabe-breite', cellWidth + 'px');
     hero.style.setProperty('--studio-wabe-hoehe', cellHeight + 'px');
