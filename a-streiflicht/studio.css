@@ -16,7 +16,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
   width: 58px;
   height: 46px;
   border: 1px solid #d2cbc449;
@@ -65,7 +65,7 @@
   color: #f0ddbd;
   transform: translateX(2px);
 }
-.studio-punkt:active { background: #3b3940; transform: translate(-50%, -50%) scale(.95); }
+.studio-punkt:active { background: #3b3940; transform: scale(.95); }
 .studio-punkt:focus-visible { outline: 2px solid #e2ddd3; outline-offset: 3px; }
 
 @keyframes studio-play-hinweis {
@@ -76,20 +76,26 @@
   .studio-punkt-play::after {
     animation: studio-play-hinweis .52s ease-in-out var(--hinweis-zeit, .6s);
   }
-  .studio-punkt-licht { --hinweis-zeit: .72s; }
-  .studio-punkt-lack { --hinweis-zeit: .84s; }
+  .studio-punkt-licht { --hinweis-zeit: .84s; }
+  .studio-punkt-lack { --hinweis-zeit: .72s; }
   .studio-punkt-leder { --hinweis-zeit: .96s; }
   .studio-punkt-haube { --hinweis-zeit: 1.08s; }
 }
 @media (max-width: 860px) {
-  .studio-punkt { width: 48px; height: 44px; gap: 4px; }
+  .hero-punkte {
+    inset: clamp(48px, 14vw, 68px) var(--rand) auto;
+    display: flex;
+    justify-content: center;
+    gap: clamp(4px, 2vw, 12px);
+  }
+  .hero-punkte .studio-punkt { position: relative; inset: auto; translate: none; width: 48px; height: 44px; gap: 4px; flex: none; }
   .studio-icon { width: 21px; height: 21px; }
   .studio-punkt-play { width: 10px; height: 15px; }
   .studio-punkt-play::after { margin-left: 3px; border-left-width: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .studio-punkt, .studio-punkt-play::after { transition: none; }
-  .studio-punkt:active { transform: translate(-50%, -50%); }
+  .studio-punkt:active { transform: none; }
   .studio-punkt:is(:hover, :focus-visible) .studio-punkt-play::after { transform: none; }
 }
 .studio-punkt-felge { left: 28%; top: 75%; }
@@ -104,6 +110,11 @@
   opacity: 0; pointer-events: none;
 }
 .studio-punkt:is(:hover, :focus-visible) .studio-punkt-label { opacity: 1; }
+@media (max-width: 860px) {
+  .studio-punkt-label { top: calc(100% + 8px); bottom: auto; }
+  .studio-punkt:first-child .studio-punkt-label { left: 0; transform: none; }
+  .studio-punkt:last-child .studio-punkt-label { left: auto; right: 0; transform: none; }
+}
 .hero-kino {
   position: absolute; inset: 0; z-index: 4; overflow: hidden;
   background: var(--grund); color: var(--text);
