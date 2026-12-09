@@ -21,7 +21,7 @@
   const title = cinema.querySelector('#studio-film-titel');
   const badge = cinema.querySelector('[data-studio-film-label]');
   const back = cinema.querySelector('[data-kino-zurueck]');
-  const play = cinema.querySelector('[data-kino-pause]');
+  const start = cinema.querySelector('[data-kino-start]');
   const status = cinema.querySelector('[role="status"]');
   const heroText = hero.querySelector('.hero-inhalt');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -103,11 +103,6 @@
   if ('ResizeObserver' in window) new ResizeObserver(positionCeilingLights).observe(scene);
   else window.addEventListener('resize', positionCeilingLights);
 
-  function updatePlaybackButton() {
-    play.textContent = video.paused || video.ended ? 'Abspielen' : 'Pause';
-    play.setAttribute('aria-label', video.paused || video.ended ? 'Film abspielen' : 'Film pausieren');
-  }
-
   function travelProgress(start, end) {
     return Math.max(0, Math.min(1, (video.currentTime - start) / (end - start)));
   }
@@ -187,7 +182,7 @@
     movement = undefined;
     delete hero.dataset.fahrt;
     delete hero.dataset.start;
-    updatePlaybackButton();
+    start.hidden = !video.paused;
   }
 
   function photoApproach(link, movie) {
@@ -239,11 +234,17 @@
   });
 
   back.addEventListener('click', restore);
-  play.addEventListener('click', () => {
-    if (video.paused || video.ended) video.play().catch(() => { status.textContent = 'Der Film konnte nicht gestartet werden.'; });
-    else video.pause();
+  start.addEventListener('click', () => {
+    const film = active;
+    video.play().then(() => {
+      if (active !== film) return;
+      if (document.activeElement === start) back.focus({ preventScroll: true });
+      start.hidden = true;
+      status.textContent = '';
+    }).catch(() => {
+      if (active === film) status.textContent = 'Der Film konnte nicht gestartet werden.';
+    });
   });
-  for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, updatePlaybackButton);
   for (const event of ['playing', 'pause', 'seeked', 'ended']) video.addEventListener(event, syncTravel);
   compact.addEventListener('change', syncTravel);
   motion.addEventListener('change', syncTravel);
@@ -251,7 +252,10 @@
     const movie = active && movies[active.dataset.studioFilm];
     if (movie?.repeatFrom === undefined || motion.matches) return;
     video.currentTime = movie.repeatFrom;
-    video.play().catch(updatePlaybackButton);
+    const film = active;
+    video.play().catch(() => {
+      if (active === film) start.hidden = false;
+    });
   });
   video.addEventListener('error', () => {
     if (active) status.textContent = 'Der Film konnte nicht geladen werden.';

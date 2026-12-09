@@ -222,7 +222,7 @@
   justify-content: space-between; gap: 10px; padding: 12px var(--rand) 22px;
   background: linear-gradient(#0e0f14e6, transparent);
 }
-.hero-kino-leiste h2 { margin: 0; font-size: clamp(14px, 2.2vw, 22px); font-weight: 720; text-align: center; }
+.hero-kino-leiste h2 { flex: 1; margin: 0; font-size: clamp(14px, 2.2vw, 22px); font-weight: 720; text-align: center; }
 .hero-kino-leiste button {
   min-height: 44px; padding: 0 13px; background: #131219e8; color: var(--text);
   border: 1px solid #ffffff60; border-radius: 8px; font: inherit; font-size: 14px; cursor: pointer;
