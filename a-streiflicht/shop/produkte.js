@@ -42,12 +42,12 @@ window.GM_PRODUKTE = [
   },
   // Schulungen (einfache Produkte, ohne Versand). Karten zeigen dieselben Loops wie die Academy (Wunsch Marcello 28.11.);
   // Scheinwerfer behält das Icon, bis der Kling-Clip da ist. Fehlt eine Videodatei, bleibt das Standbild.
-  { id: 'komplett', dauer: '2 Tage', name: 'Komplettaufbereitung', art: 'kurs', bild: 'assets/video/komplett-4x3.jpg', video: 'assets/video/komplett-4x3.mp4', preis: 890, kurz: 'Innen und außen, der ganze Ablauf an einem Fahrzeug.' },
-  { id: 'polierschulung', dauer: 'ca. 4–6 Std.', name: 'Polierschulung', art: 'kurs', bild: 'assets/video/polieren-4x3.jpg', video: 'assets/video/polieren-4x3.mp4', preis: 379, kurz: 'Lackanalyse, Pad- und Politurwahl, Hochglanzfinish.' },
-  { id: 'keramik', dauer: 'ca. 4–6 Std.', name: 'Keramikversiegelung', art: 'kurs', bild: 'assets/video/keramik-4x3.jpg', video: 'assets/video/keramik-4x3.mp4', preis: 419, kurz: 'Vorbereitung, Auftrag und Leveln, Pflege.' },
-  { id: 'leder', dauer: 'ca. 4–6 Std.', name: 'Lederreparatur', art: 'kurs', bild: 'assets/video/leder-4x3.jpg', video: 'assets/video/leder-4x3.mp4', preis: 429, kurz: 'Sitze reparieren, Farbe angleichen.' },
-  { id: 'innen', dauer: 'ca. 4–6 Std.', name: 'Innenaufbereitung', art: 'kurs', bild: 'assets/video/innen-4x3.jpg', video: 'assets/video/innen-4x3.mp4', preis: 459, kurz: 'Leder und Stoff, Flecken, Kunststoffe.' },
-  { id: 'scheinwerfer', dauer: '1:1-Schulung', name: 'Scheinwerfer-Aufbereitung', art: 'kurs', bild: 'assets/bilder/studio-scheinwerfer-poster.webp', video: 'assets/video/studio-scheinwerfer-nassschliff.mp4', ki: 'KI-Video', preis: 459, kurz: 'Abkleben, mehrstufig schleifen, polieren.' },
-  { id: 'coaching', dauer: 'Coaching per Telefon oder Video', name: 'Business Coaching', art: 'kurs', bild: 'assets/video/business-gm-4x3.jpg?v=2', video: 'assets/video/business-gm-4x3.mp4?v=2', ki: 'KI-bearbeitet', preis: 999, kurz: 'Persönliches Coaching per Telefon oder Video.' }
+  { id: 'komplett', dauer: '2 Tage', name: 'Autoaufbereitung Schulung – 2 Tage', art: 'kurs', bild: 'assets/video/komplett-4x3.jpg', video: 'assets/video/komplett-4x3.mp4', preis: 890, kurz: 'Innen und außen, der ganze Ablauf an einem Fahrzeug.' },
+  { id: 'polierschulung', dauer: 'ca. 4–6 Std.', name: 'Polierschulung – Auto polieren lernen', art: 'kurs', bild: 'assets/video/polieren-4x3.jpg', video: 'assets/video/polieren-4x3.mp4', preis: 379, kurz: 'Lackanalyse, Pad- und Politurwahl, Hochglanzfinish.' },
+  { id: 'keramik', dauer: 'ca. 4–6 Std.', name: 'Keramikversiegelung Schulung', art: 'kurs', bild: 'assets/video/keramik-4x3.jpg', video: 'assets/video/keramik-4x3.mp4', preis: 419, kurz: 'Vorbereitung, Auftrag und Leveln, Pflege.' },
+  { id: 'leder', dauer: 'ca. 4–6 Std.', name: 'Lederreparatur Schulung', art: 'kurs', bild: 'assets/video/leder-4x3.jpg', video: 'assets/video/leder-4x3.mp4', preis: 429, kurz: 'Sitze reparieren, Farbe angleichen.' },
+  { id: 'innen', dauer: 'ca. 4–6 Std.', name: 'Innenaufbereitung Schulung', art: 'kurs', bild: 'assets/video/innen-4x3.jpg', video: 'assets/video/innen-4x3.mp4', preis: 459, kurz: 'Leder und Stoff, Flecken, Kunststoffe.' },
+  { id: 'scheinwerfer', dauer: '1:1-Schulung', name: 'Scheinwerferaufbereitung Schulung', art: 'kurs', bild: 'assets/bilder/studio-scheinwerfer-poster.webp', video: 'assets/video/studio-scheinwerfer-nassschliff.mp4', ki: 'KI-Video', preis: 459, kurz: 'Abkleben, mehrstufig schleifen, polieren.' },
+  { id: 'coaching', dauer: '4 Wochen · per Telefon oder Video', name: 'Business Coaching', art: 'kurs', bild: 'assets/video/business-gm-4x3.jpg?v=2', video: 'assets/video/business-gm-4x3.mp4?v=2', ki: 'KI-bearbeitet', preis: 999, kurz: 'Persönliches Business Coaching für Fahrzeugaufbereiter.' }
 ];
 window.GM_VERSAND = 6.20; // DHL, wie im echten Shop; nur für Pads, nicht für Schulungen
