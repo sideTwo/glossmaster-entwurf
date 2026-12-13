@@ -48,7 +48,7 @@
           ${p.dauer ? `<span class="stufe">${esc(p.dauer)}</span>` : ''}
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.kurz)}</p>
-          <div class="produkt-fuss"><span class="preis">${euro(p.preis)}<small>inkl. MwSt.</small></span>${p.anfrage ? `<a class="knopf voll klein" href="${esc(p.anfrage)}">Schulung anfragen</a>` : `<button class="knopf voll klein" type="button" data-dazu="${p.id}">In den Warenkorb</button>`}</div>
+          <div class="produkt-fuss"><span class="preis">${euro(p.preis)}<small>inkl. MwSt.</small></span>${p.buchen ? `<a class="knopf voll klein" href="${esc(p.buchen)}">Jetzt buchen</a>` : p.anfrage ? `<a class="knopf voll klein" href="${esc(p.anfrage)}">Schulung anfragen</a>` : `<button class="knopf voll klein" type="button" data-dazu="${p.id}">In den Warenkorb</button>`}</div>
           <!-- Platzhalter: In WooCommerce zeigt hier das PayPal-Plugin seinen Raten-Hinweis (Pay-Later-Messaging) mit den echten Konditionen. -->
           ${p.anfrage ? '' : '<p class="paypal-raten">Auch in Raten mit PayPal bezahlbar</p>'}
         </div>

@@ -1,4 +1,6 @@
 #studio-interaktiv {
+  /* clip statt hidden: sonst scrollt der Browser den Hero beim Fokus seitlich weg (schwarzer Streifen rechts, 2026-12-13) */
+  overflow: clip;
   scroll-margin-top: var(--kopf);
   --studio-bild-x: 79%;
   --studio-bild-y: 57%;
