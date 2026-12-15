@@ -62,8 +62,11 @@
     background: linear-gradient(120deg, rgba(176,75,214,.22), rgba(22,23,31,.6) 55%), var(--flaeche); border-color: rgba(211,155,234,.45); }
   .coaching .kurs-video { object-position: center 18%; }
 
-  .ablauf-raster { display: grid; grid-template-columns: 1.2fr 1.8fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
-  .ablauf-raster .schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  /* Text oben, Schritte 1–4 darunter in einer Reihe (Bilal 2026-12-15: Überschrift stieß an die Schritte) */
+  .ablauf-raster { display: block; }
+  .ablauf-kopf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: end; }
+  .ablauf-kopf h2 { margin-bottom: 0; }
+  .ablauf-raster .schritte { margin-top: clamp(40px, 5vw, 72px); }
   .zitat-gross { font-size: clamp(26px, 2.4vw, 40px); font-weight: 650; font-stretch: 112%; line-height: 1.2; }
   .zitat-gross cite { display: block; margin-top: 16px; font-size: 15px; font-weight: 500; font-style: normal; font-stretch: 100%; color: var(--gedimmt); }
 
@@ -90,7 +93,7 @@
     .vorteile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
-    .trainer, .ablauf-raster, .faq-raster, .stimmen-raster { grid-template-columns: minmax(0, 1fr); }
+    .trainer, .ablauf-raster, .ablauf-kopf, .faq-raster, .stimmen-raster { grid-template-columns: minmax(0, 1fr); }
     .punkte { grid-template-columns: minmax(0, 1fr); }
     .bilderreihe { grid-template-columns: 1fr 1fr; }
     .bilderreihe figure:nth-child(2) { margin-top: 0; }
@@ -267,12 +270,14 @@
   <section class="abschnitt hell" aria-labelledby="t-ablauf">
     <div class="huelle">
       <div class="ablauf-raster">
-        <div>
-          <p class="eyebrow">So läuft deine Schulung</p>
-          <h2 id="t-ablauf">Vier Schritte durch deine <em>Praxis-Schulung.</em></h2>
-          <blockquote class="zitat-gross" style="margin-top:36px">„Du arbeitest selbst, lernst die richtigen Techniken und bekommst von mir direktes Feedback bei jedem Arbeitsschritt.“<cite>Marcello Marino</cite></blockquote>
+        <div class="ablauf-kopf">
+          <div>
+            <p class="eyebrow">So läuft deine Schulung</p>
+            <h2 id="t-ablauf">Vier Schritte durch deine <em>Praxis-Schulung.</em></h2>
+          </div>
+          <blockquote class="zitat-gross">„Du arbeitest selbst, lernst die richtigen Techniken und bekommst von mir direktes Feedback bei jedem Arbeitsschritt.“<cite>Marcello Marino</cite></blockquote>
         </div>
-        <div class="schritte" style="margin-top:12px">
+        <div class="schritte">
           <div class="schritt"><span class="nr">SCHRITT 1</span><h3>Beratung und Wissensstand</h3><p>Ich kläre mit dir, was du schon kannst und was du mitnehmen willst.</p></div>
           <div class="schritt"><span class="nr">SCHRITT 2</span><h3>Theorie und Grundlagen</h3><p>Die professionellen Grundlagen, verständlich und ohne Umwege.</p></div>
           <div class="schritt"><span class="nr">SCHRITT 3</span><h3>Praxis am Fahrzeug</h3><p>Der größte Teil: Du wendest alles intensiv selbst an.</p></div>
