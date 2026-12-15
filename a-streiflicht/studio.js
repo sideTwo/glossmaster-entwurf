@@ -32,8 +32,8 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 860px)');
   const movies = {
-    felge: { title: 'Felgenpflege', generated: true, continuous: true, textTravel: [.18, 2.85], mobileCrop: [1.15, 2.95, 59] },
-    licht: { title: 'Scheinwerfer', generated: true, continuous: true, textTravel: [.3, 3], repeatFrom: 100 / 24, mobileCrop: [1.4, 3.75, 77] },
+    felge: { title: 'Felgenpflege', generated: true, continuous: true, matchesPoster: true, textTravel: [.18, 2.85], mobileCrop: [.55, 3.1, 59] },
+    licht: { title: 'Scheinwerfer', generated: true, continuous: true, matchesPoster: true, textTravel: [.3, 3], repeatFrom: 100 / 24, mobileCrop: [.65, 3.75, 77] },
     lack: { title: 'Heckpolitur links', generated: true, continuous: true, textTravel: [.1, 2.2], repeatFrom: 114 / 24, mobileCrop: [.1, 2.5, 43] },
     leder: { title: 'Lederaufbereitung', generated: true, continuous: true, textTravel: [.15, 2.35], mobileCrop: [.65, 3.65, 51] },
     haube: { title: 'Motorhaube · Außenwäsche', generated: true, continuous: true, textTravel: [.12, 2.22], mobileCrop: [.4, 2.21, 50] }
@@ -203,7 +203,8 @@
     }
     if (movie.mobileCrop) video.style.setProperty('--studio-film-ziel', movie.mobileCrop[2] + '%');
     syncTravel();
-    if (!motion.matches && typeof cinema.animate === 'function') {
+    // Diese Clips beginnen im Hero-Ausschnitt. Eine Überblendung würde zwei Kamerapositionen zeigen.
+    if (!movie.matchesPoster && !motion.matches && typeof cinema.animate === 'function') {
       cinema.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration: 480,
         easing: 'cubic-bezier(.22, .61, .36, 1)'

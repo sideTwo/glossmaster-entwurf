@@ -5,6 +5,8 @@
   --studio-bild-x: 79%;
   --studio-bild-y: 57%;
   --studio-mobilformat: 3 / 2;
+  --studio-startverlauf: linear-gradient(90deg, #0e0f14f5 0%, #0e0f14a8 32%, transparent 68%),
+    linear-gradient(0deg, var(--grund) 0%, transparent 30%);
 }
 .hero-foto img, .hero-kino video { object-position: var(--studio-bild-x) var(--studio-bild-y); }
 .hero-foto::after { pointer-events: none; }
@@ -255,6 +257,7 @@
   .hero-kino video:not([data-detail]) {
     object-position: calc(var(--studio-bild-x) + (var(--studio-film-ziel, var(--studio-bild-x)) - var(--studio-bild-x)) * var(--studio-film-fortschritt, 0)) var(--studio-bild-y);
   }
+  #studio-interaktiv { --studio-startverlauf: linear-gradient(0deg, var(--grund) 0%, #0e0f14bc 12%, #0e0f144d 28%, transparent 52%); }
   .hero-kino::after { background: linear-gradient(0deg, var(--grund) 0%, #0e0f143d 10%, transparent 28%); }
   .hero-kino-leiste { padding-top: 8px; }
   .hero-kino-leiste button { padding-inline: 8px; font-size: 13px; }
@@ -266,6 +269,7 @@
 #studio-interaktiv[data-film] .hero-inhalt { z-index: 5; }
 #studio-interaktiv:is([data-fahrt], [data-film]) .hero-inhalt { opacity: 0; }
 #studio-interaktiv[data-textfahrt] .hero-inhalt { opacity: 1; }
+#studio-interaktiv:is([data-film="felge"], [data-film="licht"]) .hero-kino::after { background: var(--studio-startverlauf); }
 #studio-interaktiv[data-textfahrt] .hero-kino::after { opacity: calc(1 - var(--textfahrt, 0)); }
 #studio-interaktiv[data-textfahrt] :is(.hero-kino-leiste, .hero-kino .ki-marke) {
   opacity: clamp(0, calc((var(--textfahrt, 0) - .1) / .42), 1);
