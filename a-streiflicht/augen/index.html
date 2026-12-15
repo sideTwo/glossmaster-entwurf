@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>GlossMaster – Kompromisslose Qualität</title>
+<!--
+  Landingpage „Augen“ (Idee Marcello, Telefonat 2026-12-15). ENTWURF.
+  Schwarzer Grund, halbes Gesicht im Schatten, Auge leuchtet blau. Rechts Texte.
+  Maus über einem Text: das Auge schaut hin. Klick: das Auge reagiert (Zwinkern / Blick), dann geht es zur Seite.
+
+  Jetzt: echtes Foto (Studio, hochgerechnet) + Licht-Effekt per CSS – das Leuchten ist kein KI-Bild.
+  Später: Grundbild aus ChatGPT + Kling-Clips (gleiches Start- und Endbild) → Prompts in
+  _material/augen-landingpage/PROMPTS.md. Clips als data-clip am Link eintragen; fehlt die Datei,
+  spielt der CSS-Effekt. Sobald KI-Bild/Clips drin sind: KI-Kennzeichnung ergänzen.
+-->
+<link rel="stylesheet" href="../stil.css" />
+<style>
+  :root { --nacht: #050608; --blau: #5cc8ff; --blau-hell: #c9efff; }
+  html, body { background: var(--nacht); }
+  body { margin: 0; min-height: 100svh; overflow-x: clip; }
+
+  .buehne { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 100svh; align-items: center; }
+
+  /* ---------- Gesicht ---------- */
+  .gesicht { position: relative; height: 100svh; overflow: hidden; }
+  /* Kopf als Bild mit fester Proportion; Auge in Bild-Prozent gemessen (Foto 1200×1320: Auge 565/708, Nase 640) */
+  .kopf { position: absolute; height: 255svh; aspect-ratio: 1200 / 1320; left: 100%; top: 50%; translate: -53.3% -55%; }
+  .kopf img { width: 100%; height: 100%; display: block;
+    filter: grayscale(1) brightness(.55) contrast(1.6);
+    -webkit-mask-image: radial-gradient(ellipse 15% 20% at 52% 56%, #000 50%, transparent 100%);
+            mask-image: radial-gradient(ellipse 15% 20% at 52% 56%, #000 50%, transparent 100%); }
+  /* Licht von links oben, rechte Gesichtshälfte im Schatten (Bildkante = Nasenmitte) */
+  .gesicht::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, transparent 55%, rgba(5,6,8,.55) 85%, var(--nacht) 100%),
+                linear-gradient(180deg, var(--nacht) 0%, transparent 18%, transparent 82%, var(--nacht) 100%); }
+  .auge {
+    --x: 0px; --y: 0px;
+    position: absolute; left: 47.1%; top: 53.6%;
+    width: 0; height: 0; pointer-events: none; z-index: 2;
+  }
+  .auge::before, .auge::after { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%;
+    translate: calc(-50% + var(--x)) calc(-50% + var(--y)); transition: translate .45s cubic-bezier(.2,.8,.2,1), opacity .12s ease, scale .12s ease; }
+  /* Schein */
+  .auge::before { width: 9svh; height: 4.6svh; background: radial-gradient(closest-side, rgba(92,200,255,.55), rgba(92,200,255,.12) 55%, transparent);
+    mix-blend-mode: screen; filter: blur(4px); animation: atmen 4.5s ease-in-out infinite; }
+  /* Iris */
+  .auge::after { width: 1.5svh; height: 1.5svh; background: radial-gradient(circle, #fff 0 18%, var(--blau-hell) 30%, var(--blau) 60%, rgba(92,200,255,0) 72%);
+    box-shadow: 0 0 14px 4px rgba(92,200,255,.75), 0 0 40px 10px rgba(92,200,255,.25); }
+  @keyframes atmen { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+
+  /* Reaktionen */
+  .auge.zwinkern::before, .auge.zwinkern::after { animation: zwinkern .34s ease-in-out 2; }
+  @keyframes zwinkern { 0%, 100% { scale: 1 1; opacity: 1; } 45%, 55% { scale: 1 .06; opacity: .15; } }
+
+  .clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .2s; z-index: 3; }
+  .clip.an { opacity: 1; }
+
+  /* ---------- Texte ---------- */
+  .texte { padding: clamp(32px, 6vw, 96px) clamp(24px, 6vw, 110px) clamp(32px, 6vw, 96px) 0; position: relative; z-index: 4; }
+  .logo-zeile img { width: 190px; height: auto; display: block; margin-bottom: clamp(28px, 5vh, 56px); opacity: .9; }
+  .texte h1 { margin: 0 0 14px; font-size: clamp(34px, 4.2vw, 64px); line-height: 1; letter-spacing: -.01em; }
+  .texte h1 em { font-style: normal; color: var(--blau); text-shadow: 0 0 24px rgba(92,200,255,.45); }
+  .frage { margin: 0 0 clamp(26px, 4vh, 44px); color: var(--gedimmt); font-size: 17px; }
+
+  .wege { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(236,234,240,.12); }
+  .wege a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 18px; min-height: 64px; padding: 16px 4px;
+    border-bottom: 1px solid rgba(236,234,240,.12); color: var(--text); text-decoration: none; transition: padding .3s ease, color .3s ease; }
+  .wege b { font-size: clamp(22px, 2vw, 30px); font-weight: 750; font-stretch: 112%; letter-spacing: -.01em; }
+  .wege small { grid-column: 1; font-size: 15px; color: var(--gedimmt); }
+  .wege .pfeil { grid-row: 1 / span 2; grid-column: 2; font-size: 22px; color: var(--gedimmt); border: 0; padding: 0; transition: translate .3s ease, color .3s ease; }
+  .wege a:is(:hover, :focus-visible) { padding-left: 14px; }
+  .wege a:is(:hover, :focus-visible) b, .wege a:is(:hover, :focus-visible) .pfeil { color: var(--blau); }
+  .wege a:is(:hover, :focus-visible) .pfeil { translate: 6px 0; }
+  .wege a:focus-visible { outline: 2px solid var(--blau); outline-offset: 2px; }
+
+  .fussnote { margin-top: 28px; font-size: 13px; color: var(--gedimmt); }
+  .fussnote a { color: inherit; }
+
+  @media (max-width: 860px) {
+    .buehne { grid-template-columns: minmax(0, 1fr); }
+    .gesicht { height: 56svh; }
+    .kopf { height: 150svh; }
+    .texte { padding: 8px 20px 40px; }
+    .logo-zeile img { width: 150px; margin-bottom: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .auge::before { animation: none; }
+    .auge::before, .auge::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main class="buehne">
+  <div class="gesicht" aria-hidden="true">
+    <div class="kopf"><img src="../../assets/bilder/augen-gesicht-entwurf.jpg" alt="" width="1200" height="1320" /><span class="auge" data-auge></span></div>
+    <video class="clip" muted playsinline preload="none" data-clip-video></video>
+  </div>
+
+  <div class="texte">
+    <div class="logo-zeile"><img src="../../assets/bilder/logo.png" alt="GlossMaster – Detailing, Carcare, Passion" width="900" height="332" /></div>
+    <h1>Kompromisslose <em>Qualität.</em></h1>
+    <p class="frage">Wohin willst du?</p>
+    <ul class="wege">
+      <li><a href="../preisliste/" data-blick="0,-5" data-reaktion="zwinkern"><b>Aufbereitung</b><small>Politur, Keramik, Innenraum</small><span class="pfeil" aria-hidden="true"></span></a></li>
+      <li><a href="../academy/" data-blick="6,-2" data-reaktion="zwinkern"><b>Academy</b><small>1:1-Schulungen in Aalen</small><span class="pfeil" aria-hidden="true"></span></a></li>
+      <li><a href="../shop/" data-blick="6,3" data-reaktion="zwinkern"><b>Shop</b><small>Pads und Schulungen buchen</small><span class="pfeil" aria-hidden="true"></span></a></li>
+      <li><a href="../qualitaetsbetrieb/" data-blick="3,6" data-reaktion="zwinkern"><b>Qualitätsbetrieb</b><small>Das GM-Siegel</small><span class="pfeil" aria-hidden="true"></span></a></li>
+    </ul>
+    <p class="fussnote"><a href="../">Zur Startseite</a> · Webseite von <a href="https://sidetwo.de">sideTwo</a></p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const auge = document.querySelector('[data-auge]');
+  const video = document.querySelector('[data-clip-video]');
+  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const blick = (x, y) => { auge.style.setProperty('--x', x + 'px'); auge.style.setProperty('--y', y + 'px'); };
+
+  // Maus/Fokus: das Auge schaut zum Text
+  document.querySelectorAll('.wege a').forEach(a => {
+    const [x, y] = (a.dataset.blick || '0,0').split(',').map(Number);
+    ['mouseenter', 'focus'].forEach(e => a.addEventListener(e, () => blick(x, y)));
+    ['mouseleave', 'blur'].forEach(e => a.addEventListener(e, () => blick(0, 0)));
+
+    // Klick: erst die Reaktion, dann weiter
+    a.addEventListener('click', ev => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ruhig) return;
+      ev.preventDefault();
+      const weiter = () => { location.href = a.href; };
+      const clip = a.dataset.clip;
+      if (clip) {
+        video.src = clip; video.classList.add('an');
+        video.onended = weiter; video.onerror = weiter;
+        video.play().catch(weiter);
+        setTimeout(weiter, 6000);
+        return;
+      }
+      auge.classList.remove('zwinkern'); void auge.offsetWidth; auge.classList.add('zwinkern');
+      setTimeout(weiter, 750);
+    });
+  });
+})();
+</script>
+</body>
+</html>
