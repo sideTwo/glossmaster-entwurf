@@ -32,8 +32,8 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 860px)');
   const movies = {
-    felge: { title: 'Felgenpflege', generated: true, continuous: true, matchesPoster: true, textTravel: [.18, 3.45], mobileCrop: [.95, 3.93, 59] },
-    licht: { title: 'Scheinwerfer', generated: true, continuous: true, matchesPoster: true, textTravel: [.3, 3.6], repeatFrom: 118 / 24, mobileCrop: [1.05, 4.58, 77] },
+    felge: { title: 'Felgenpflege', generated: true, continuous: true, matchesPoster: true, textTravel: [.18, 3.6], mobileCrop: [.95, 4.65, 59] },
+    licht: { title: 'Scheinwerfer', generated: true, continuous: true, matchesPoster: true, textTravel: [.3, 3.85], repeatFrom: 134 / 24, mobileCrop: [1.05, 4.85, 77] },
     lack: { title: 'Heckpolitur links', generated: true, continuous: true, textTravel: [.1, 2.2], repeatFrom: 114 / 24, mobileCrop: [.1, 2.5, 43] },
     leder: { title: 'Lederaufbereitung', generated: true, continuous: true, textTravel: [.15, 2.35], mobileCrop: [.65, 3.65, 51] },
     haube: { title: 'Motorhaube · Außenwäsche', generated: true, continuous: true, textTravel: [.12, 2.22], mobileCrop: [.4, 2.21, 50] }
