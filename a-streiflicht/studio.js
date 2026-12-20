@@ -32,7 +32,7 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 860px)');
   const movies = {
-    felge: { title: 'Felgenpflege', generated: true, continuous: true, matchesPoster: true, textTravel: [.18, 3.9], mobileCrop: [.95, 4.9, 59] },
+    felge: { title: 'Felgenpflege', generated: true, continuous: true, matchesPoster: true, textTravel: [.144, 3.12], mobileCrop: [.76, 3.92, 59] },
     licht: { title: 'Scheinwerfer', generated: true, continuous: true, matchesPoster: true, textTravel: [.2, 2.55], repeatFrom: 93 / 24, mobileCrop: [.7, 3.2, 77] },
     lack: { title: 'Heckpolitur links', generated: true, continuous: true, textTravel: [.1, 2.2], repeatFrom: 114 / 24, mobileCrop: [.1, 2.5, 43] },
     leder: { title: 'Lederaufbereitung', generated: true, continuous: true, textTravel: [.15, 2.35], mobileCrop: [.65, 3.65, 51] },
